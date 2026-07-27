@@ -1,0 +1,283 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  :root {
+    /* Backgrounds */
+    --background: 210 40% 98%;          /* #F8FAFC */
+    --foreground: 222 47% 11%;          /* #0F172A - Primary text */
+    --card: 0 0% 100%;                  /* #FFFFFF */
+    --card-foreground: 222 47% 11%;     /* #0F172A */
+    --popover: 0 0% 100%;               /* #FFFFFF */
+    --popover-foreground: 222 47% 11%;  /* #0F172A */
+
+    /* Brand */
+    --primary: 221 83% 53%;             /* #2563EB */
+    --primary-hover: 224 76% 48%;       /* #1D4ED8 */
+    --primary-foreground: 0 0% 100%;    /* White */
+    --secondary: 243 75% 59%;           /* #4F46E5 - Indigo */
+    --secondary-foreground: 0 0% 100%;  /* White */
+
+    /* Status */
+    --muted: 210 40% 96%;               /* #F1F5F9 Secondary bg */
+    --muted-foreground: 215 16% 47%;    /* #64748B - Sidebar icon tone */
+    --accent: 210 40% 94%;              /* Soft hover bg F1F5F9→lighten */
+    --accent-foreground: 222 47% 11%;   /* #0F172A */
+    --destructive: 0 84% 60%;           /* #EF4444 */
+    --destructive-foreground: 0 0% 100%;/* White */
+    --success: 160 84% 39%;             /* #10B981 Emerald */
+    --success-foreground: 0 0% 100%;
+    --warning: 38 92% 50%;              /* #F59E0B Amber */
+    --warning-foreground: 222 47% 11%;
+    --info: 199 89% 48%;                /* #0EA5E9 Sky */
+    --info-foreground: 0 0% 100%;
+
+    /* Strokes & form */
+    --border: 214 32% 91%;              /* #E2E8F0 */
+    --input: 213 27% 84%;               /* #CBD5E1 */
+    --ring: 221 83% 53%;                /* #2563EB Primary focus */
+
+    /* Charts */
+    --chart-1: 221 83% 53%;             /* Blue */
+    --chart-2: 243 75% 59%;             /* Indigo */
+    --chart-3: 160 84% 39%;             /* Emerald */
+    --chart-4: 38 92% 50%;              /* Amber */
+    --chart-5: 215 16% 47%;             /* Slate */
+
+    /* Radii */
+    --radius: 0.875rem;                 /* 14px default lg */
+    --radius-button: 0.875rem;          /* 14px */
+    --radius-input: 0.875rem;           /* 14px */
+    --radius-card: 1.25rem;             /* 20px */
+
+    /* Sidebar specific */
+    --sidebar: 0 0% 100%;
+    --sidebar-foreground: 215 16% 47%;
+    --sidebar-accent: 221 83% 96%;      /* Very light blue hover */
+    --sidebar-accent-foreground: 221 83% 53%;
+    --sidebar-border: 214 32% 91%;
+    --sidebar-ring: 221 83% 53%;
+  }
+
+  .dark {
+    --background: 222 47% 6%;
+    --foreground: 210 40% 98%;
+    --card: 222 47% 9%;
+    --card-foreground: 210 40% 98%;
+    --popover: 222 47% 9%;
+    --popover-foreground: 210 40% 98%;
+    --primary: 221 83% 60%;
+    --primary-hover: 224 76% 55%;
+    --primary-foreground: 222 47% 11%;
+    --secondary: 243 75% 65%;
+    --secondary-foreground: 0 0% 100%;
+    --muted: 217 33% 14%;
+    --muted-foreground: 215 16% 65%;
+    --accent: 217 33% 17%;
+    --accent-foreground: 210 40% 98%;
+    --destructive: 0 72% 51%;
+    --destructive-foreground: 210 40% 98%;
+    --success: 160 72% 42%;
+    --success-foreground: 210 40% 98%;
+    --warning: 38 92% 50%;
+    --warning-foreground: 210 40% 98%;
+    --info: 199 89% 55%;
+    --info-foreground: 210 40% 98%;
+    --border: 217 33% 18%;
+    --input: 217 33% 22%;
+    --ring: 221 83% 60%;
+    --chart-1: 221 83% 60%;
+    --chart-2: 243 75% 65%;
+    --chart-3: 160 72% 45%;
+    --chart-4: 38 92% 55%;
+    --chart-5: 215 16% 60%;
+    --sidebar: 222 47% 8%;
+    --sidebar-foreground: 215 16% 65%;
+    --sidebar-accent: 221 83% 18%;
+    --sidebar-accent-foreground: 221 83% 80%;
+    --sidebar-border: 217 33% 16%;
+    --sidebar-ring: 221 83% 60%;
+  }
+}
+
+@layer base {
+  * {
+    @apply border-border;
+  }
+  html {
+    scroll-behavior: smooth;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+    text-rendering: optimizeLegibility;
+  }
+  body {
+    @apply bg-background text-[hsl(var(--foreground))] font-sans antialiased;
+    font-feature-settings: "cv11", "ss01", "ss03";
+    letter-spacing: -0.01em;
+  }
+  h1, h2, h3, h4, h5, h6 {
+    letter-spacing: -0.02em;
+  }
+  ::selection {
+    background-color: hsl(var(--primary) / 0.18);
+    color: hsl(var(--primary-hover));
+  }
+}
+
+@layer components {
+  /* Card */
+  .card-saas {
+    @apply
+      bg-card text-card-foreground
+      rounded-card border border-border shadow-card
+      transition-all duration-300 ease-soft-saas
+      hover:shadow-card-hover hover:-translate-y-0.5;
+  }
+
+  /* Button variants that build on shadcn */
+  .btn-primary {
+    @apply
+      bg-[hsl(var(--primary))] text-[hsl(var(--primary-foreground))]
+      hover:bg-[hsl(var(--primary-hover))]
+      shadow-button active:scale-[0.985]
+      transition-all duration-200 ease-out;
+  }
+  .btn-secondary-outline {
+    @apply
+      bg-white text-[hsl(var(--primary))]
+      border border-[hsl(var(--primary))/0.22]
+      hover:bg-[hsl(var(--primary))/0.06] hover:border-[hsl(var(--primary))/0.35]
+      transition-all duration-200 ease-out;
+  }
+  .btn-success {
+    @apply
+      bg-[hsl(var(--success))] text-[hsl(var(--success-foreground))]
+      hover:brightness-105 shadow-[0_1px_2px_0_rgb(16_185_129/0.18),0_2px_6px_-2px_rgb(16_185_129/0.25)];
+  }
+  .btn-destructive {
+    @apply
+      bg-[hsl(var(--destructive))] text-white
+      hover:brightness-105;
+  }
+
+  /* Form inputs */
+  .input-saas {
+    @apply
+      h-13 rounded-input
+      bg-white
+      border border-[hsl(var(--input))]
+      text-[hsl(var(--foreground))]
+      placeholder:text-[hsl(215_16%_65%)]
+      focus:border-[hsl(var(--ring))]
+      focus:ring-4 focus:ring-[hsl(var(--ring))/0.12]
+      focus:outline-none
+      transition-all duration-200 ease-out;
+  }
+
+  /* Navbar glass */
+  .navbar-glass {
+    background-color: rgb(255 255 255 / 0.8);
+    backdrop-filter: saturate(180%) blur(18px);
+    -webkit-backdrop-filter: saturate(180%) blur(18px);
+    border-bottom: 1px solid hsl(var(--border));
+  }
+
+  /* Sidebar */
+  .sidebar-item {
+    @apply
+      relative flex items-center gap-3 rounded-[12px] px-3 py-2.5
+      text-[14px] font-medium
+      text-[hsl(var(--sidebar-foreground))]
+      transition-all duration-200 ease-soft-saas
+      hover:bg-[hsl(var(--sidebar-accent))]
+      hover:text-[hsl(var(--sidebar-accent-foreground))];
+  }
+  .sidebar-item > svg {
+    @apply h-[18px] w-[18px] shrink-0;
+  }
+  .sidebar-item-active {
+    @apply
+      bg-[hsl(var(--primary))]
+      text-white
+      shadow-[0_1px_2px_0_rgb(37_99_235/0.20),0_4px_12px_-4px_rgb(37_99_235/0.30)]
+      hover:bg-[hsl(var(--primary-hover))]
+      hover:text-white;
+  }
+  .sidebar-item-active > svg {
+    color: #fff !important;
+  }
+
+  /* Badges */
+  .badge-success {
+    @apply bg-[hsl(var(--success))/0.12] text-[hsl(var(--success))] border border-[hsl(var(--success))/0.18];
+  }
+  .badge-pending {
+    @apply bg-[hsl(var(--warning))/0.12] text-[hsl(var(--warning))] border border-[hsl(var(--warning))/0.20];
+  }
+  .badge-rejected {
+    @apply bg-[hsl(var(--destructive))/0.10] text-[hsl(var(--destructive))] border border-[hsl(var(--destructive))/0.20];
+  }
+  .badge-ai {
+    @apply bg-[hsl(var(--secondary))/0.12] text-[hsl(var(--secondary))] border border-[hsl(var(--secondary))/0.22];
+  }
+  .badge-recovered {
+    @apply bg-[hsl(158_64%_42%)/0.12] text-[hsl(158_64%_42%)] border border-[hsl(158_64%_42%)/0.22];
+  }
+
+  /* AI cards - only place we use gradients */
+  .ai-card-gradient {
+    background-image: linear-gradient(135deg, hsl(var(--primary)) 0%, hsl(var(--secondary)) 100%);
+    @apply text-white shadow-[0_8px_24px_-8px_rgb(37_99_235/0.40)];
+  }
+
+  /* Generic pop/dropdown styling */
+  .popover-saas {
+    @apply
+      rounded-xl border border-border
+      bg-white shadow-pop;
+  }
+
+  /* Avatar */
+  .avatar-ring {
+    box-shadow: 0 0 0 2px #fff, 0 0 0 3px hsl(var(--border));
+  }
+
+  /* Subtle divider */
+  .hairline {
+    @apply border-t border-[hsl(var(--border))/0.8];
+  }
+
+  /* Scrollbar polish */
+  .nice-scroll::-webkit-scrollbar {
+    width: 10px;
+    height: 10px;
+  }
+  .nice-scroll::-webkit-scrollbar-track {
+    background: transparent;
+  }
+  .nice-scroll::-webkit-scrollbar-thumb {
+    background: hsl(var(--border));
+    border-radius: 999px;
+    border: 2px solid transparent;
+    background-clip: padding-box;
+  }
+  .nice-scroll::-webkit-scrollbar-thumb:hover {
+    background: hsl(215 16% 75%);
+    background-clip: padding-box;
+    border: 2px solid transparent;
+  }
+}
+
+/* Utility: add height 52px option (input height) via arbitrary h-13 below */
+@layer utilities {
+  .h-13 {
+    height: 52px;
+  }
+  .min-h-13 {
+    min-height: 52px;
+  }
+  .tracking-display {
+    letter-spacing: -0.035em;
+  }
+}

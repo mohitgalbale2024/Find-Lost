@@ -130,7 +130,6 @@ export function ReportItemForm({ type }: ReportItemFormProps) {
     }
 
     try {
-      const tableName = type === "lost" ? "lost_items" : "found_items";
       const insertData: any = {
         user_id: user.id,
         item_name: data.itemName,
@@ -152,12 +151,22 @@ export function ReportItemForm({ type }: ReportItemFormProps) {
         insertData.time_found = data.time;
       }
 
-      const { error } = await supabase.from(tableName).insert(insertData);
+      const tableName = type === "lost" ? "lost_items" : "found_items";
+      const { data: insertedData, error } = await supabase
+        .from(tableName)
+        .insert(insertData)
+        .select()
+        .single();
 
-      if (error) {
+      if (error || !insertedData) {
         console.error("Error submitting report:", error);
-        alert(`Error submitting report: ${error.message}`);
+        alert(`Error submitting report: ${error?.message}`);
       } else {
+        // Trigger server-side embedding generation
+        const { generateAndUpdateEmbedding } = await import('@/app/dashboard/report-item-actions');
+        // Do not block the UI or fail the report if the embedding fails
+        generateAndUpdateEmbedding(type, insertedData.id).catch(console.error);
+
         alert("Report submitted successfully!");
       }
     } catch (err) {

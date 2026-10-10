@@ -1,7 +1,7 @@
 "use client"
 
 import Link from "next/link"
-import { useState, useEffect } from "react"
+import { useState, useEffect, useRef } from "react"
 import { Search, Filter, MapPin, Calendar, X } from "lucide-react"
 import { Input } from "@/components/ui/input"
 import { Button } from "@/components/ui/button"
@@ -64,7 +64,11 @@ export default function SearchPage() {
   const [selectedDate, setSelectedDate] = useState("")
   const [currentPage, setCurrentPage] = useState(1)
 
-  // Fetch items from Supabase
+  const [isPending, startTransition] = useState(false);
+  const [semanticResults, setSemanticResults] = useState<any[] | null>(null);
+  const searchRequestId = useRef(0);
+
+  // Fetch all items from Supabase initially
   useEffect(() => {
     const fetchItems = async () => {
       setLoading(true)
@@ -105,11 +109,49 @@ export default function SearchPage() {
     fetchItems()
   }, [])
 
+  // Handle semantic search debouncing
+  useEffect(() => {
+    searchRequestId.current += 1;
+    const currentRequestId = searchRequestId.current;
+
+    if (!searchQuery.trim()) {
+      setSemanticResults(null);
+      return;
+    }
+    const timeoutId = setTimeout(async () => {
+      startTransition(true);
+      try {
+        const { performSemanticSearch } = await import("./search-actions");
+        const result = await performSemanticSearch(searchQuery);
+        
+        // Only update if this is still the latest request
+        if (currentRequestId === searchRequestId.current) {
+          if (result.ok && result.data) {
+            setSemanticResults(result.data);
+          } else {
+            setSemanticResults([]);
+          }
+        }
+      } catch (e) {
+        console.error(e);
+      } finally {
+        if (currentRequestId === searchRequestId.current) {
+          startTransition(false);
+        }
+      }
+    }, 500);
+    
+    return () => clearTimeout(timeoutId);
+  }, [searchQuery]);
+
   // Filter items
-  const filteredItems = allItems.filter((item) => {
-    const matchesSearch =
+  const sourceItems = searchQuery.trim() && semanticResults ? semanticResults : allItems;
+  const filteredItems = sourceItems.filter((item) => {
+    // If we're using semantic results, we don't need to do keyword filtering again here
+    const matchesSearch = searchQuery.trim() && semanticResults ? true :
       item.itemName.toLowerCase().includes(searchQuery.toLowerCase()) ||
       (item.description && item.description.toLowerCase().includes(searchQuery.toLowerCase()))
+    
     const matchesCategory = selectedCategory === "All" || item.category === selectedCategory
     const matchesBuilding = selectedBuilding === "All" || item.building === selectedBuilding
     const matchesStatus = selectedStatus === "All" || (item.status && item.status.toLowerCase() === selectedStatus.toLowerCase())

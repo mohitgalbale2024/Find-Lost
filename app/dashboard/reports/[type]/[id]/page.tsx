@@ -7,11 +7,14 @@ import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/com
 import { Badge } from "@/components/ui/badge"
 import { Button } from "@/components/ui/button"
 import { supabase } from "@/lib/supabase"
+import { findUnifiedMatches, SuggestedMatch } from "@/lib/ai"
+import Link from "next/link"
 
 export default function ItemDetailPage() {
   const params = useParams()
   const router = useRouter()
   const [item, setItem] = useState<any>(null)
+  const [suggestedMatches, setSuggestedMatches] = useState<SuggestedMatch[]>([])
   const [loading, setLoading] = useState(true)
   const [selectedImage, setSelectedImage] = useState<string | null>(null)
   const { type, id } = params
@@ -22,6 +25,13 @@ export default function ItemDetailPage() {
       const table = type === "lost" ? "lost_items" : "found_items"
       const { data } = await supabase.from(table).select("*").eq("id", id).single()
       setItem(data)
+      
+      if (data) {
+        // We only show suggested matches for the opposite item type
+        const matches = await findUnifiedMatches(data, type as "lost" | "found")
+        setSuggestedMatches(matches)
+      }
+      
       setLoading(false)
     }
 
@@ -193,6 +203,54 @@ export default function ItemDetailPage() {
                     />
                   ))}
                 </div>
+              </CardContent>
+            </Card>
+          )}
+
+          {suggestedMatches.length > 0 && (
+            <Card>
+              <CardHeader>
+                <CardTitle>Suggested Matches</CardTitle>
+                <CardDescription>Potentially similar items</CardDescription>
+              </CardHeader>
+              <CardContent className="space-y-4">
+                {suggestedMatches.map((match) => {
+                  let matchLabel = "Related item";
+                  let badgeColor = "bg-secondary text-secondary-foreground";
+                  
+                  if (match.confidenceScore >= 0.7) {
+                    matchLabel = "High similarity";
+                    badgeColor = "text-green-600 border-green-600 bg-green-50";
+                  } else if (match.confidenceScore >= 0.5) {
+                    matchLabel = "Potential match";
+                    badgeColor = "text-amber-600 border-amber-600 bg-amber-50";
+                  }
+                  
+                  const hasImage = match.item.images && match.item.images.length > 0;
+
+                  return (
+                    <Link key={match.id} href={`/dashboard/reports/${match.type}/${match.id}`} className="block border p-3 rounded-md hover:bg-muted/50 transition-colors">
+                      <div className="flex gap-4">
+                        {hasImage && (
+                           <div className="flex-shrink-0 w-16 h-16 bg-muted rounded-md overflow-hidden">
+                             <img src={match.item.images[0]} alt="Match image" className="w-full h-full object-cover" />
+                           </div>
+                        )}
+                        <div className="flex-1 min-w-0">
+                          <div className="flex justify-between items-start gap-2">
+                            <div>
+                              <p className="text-sm font-medium truncate">{match.item.item_name}</p>
+                              <p className="text-xs text-muted-foreground">{match.item.category} • {match.item.date_lost || match.item.date_found}</p>
+                            </div>
+                            <Badge variant="outline" className={badgeColor + " flex-shrink-0"}>
+                              {matchLabel}
+                            </Badge>
+                          </div>
+                        </div>
+                      </div>
+                    </Link>
+                  );
+                })}
               </CardContent>
             </Card>
           )}

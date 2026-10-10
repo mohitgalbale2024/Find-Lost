@@ -1,0 +1,13 @@
+[
+  {
+    "queryId": 1,
+    "sourceItem": { "id": 100, "category": "Electronics" },
+    "relevantCandidateIds": [1],
+    "candidates": [
+      {
+        "item": { "id": 1 },
+        "unifiedMatch": { "id": 1, "type": "found", "item": {}, "confidenceScore": 0, "textScore": 0.8 }
+      }
+    ]
+  }
+]

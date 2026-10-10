@@ -2,7 +2,7 @@
 
 export const dynamic = "force-dynamic";
 
-import { useState } from "react";
+import { useState, Suspense } from "react";
 import { useForm } from "react-hook-form";
 import { z } from "zod";
 import { zodResolver } from "@hookform/resolvers/zod";
@@ -21,6 +21,7 @@ import {
   CardTitle,
 } from "@/components/ui/card";
 import { supabase } from "@/lib/supabase";
+import { useSession } from "@/components/providers/SessionProvider";
 
 const loginSchema = z.object({
   email: z.string().email({ message: "Please enter a valid email address" }),
@@ -29,7 +30,7 @@ const loginSchema = z.object({
 
 type LoginFormValues = z.infer<typeof loginSchema>;
 
-export default function LoginPage() {
+function LoginContent() {
   const [showPassword, setShowPassword] = useState(false);
   const [isLoading, setIsLoading] = useState(false);
   const [error, setError] = useState<string | null>(null);
@@ -37,6 +38,8 @@ export default function LoginPage() {
   const searchParams = useSearchParams();
   const router = useRouter();
   const redirectTo = searchParams.get("redirectTo") || "/dashboard";
+  const { enableGuest } = useSession();
+  const isGuestModeEnabled = process.env.NODE_ENV !== 'production' || process.env.NEXT_PUBLIC_ENABLE_GUEST_MODE === 'true';
 
   const {
     register,
@@ -214,6 +217,17 @@ export default function LoginPage() {
             <Button variant="outline" type="button" disabled={isLoading}>
               College
             </Button>
+            {isGuestModeEnabled && (
+              <Button 
+                variant="secondary" 
+                type="button" 
+                className="col-span-2 mt-2 font-semibold"
+                disabled={isLoading}
+                onClick={enableGuest}
+              >
+                Continue as Guest (Testing)
+              </Button>
+            )}
           </div>
         </CardContent>
         <CardFooter className="flex flex-col gap-2">
@@ -226,5 +240,13 @@ export default function LoginPage() {
         </CardFooter>
       </Card>
     </div>
+  );
+}
+
+export default function LoginPage() {
+  return (
+    <Suspense fallback={<div className="flex justify-center items-center p-8"><Loader2 className="h-8 w-8 animate-spin text-muted-foreground" /></div>}>
+      <LoginContent />
+    </Suspense>
   );
 }

@@ -186,9 +186,9 @@ async function run() {
       relevantCandidateIds: [1],
       uncertainCandidateIds: [3],
       candidates: [
-        { item: { id: 1, category: "Electronics" }, unifiedMatch: { id: 1, type: 'found', item: {}, confidenceScore: 0, textScore: 0.9, imageScore: 0.9 } },
-        { item: { id: 2, category: "Accessories" }, unifiedMatch: { id: 2, type: 'found', item: {}, confidenceScore: 0, textScore: 0.2, imageScore: 0.1 } },
-        { item: { id: 3, category: "Electronics" }, unifiedMatch: { id: 3, type: 'found', item: {}, confidenceScore: 0, textScore: 0.9, imageScore: 0.9 } }
+        { item: { id: 1, category: "Electronics" }, unifiedMatch: { id: 1, type: 'found', item: { id: 1 } as any, confidenceScore: 0, textScore: 0.9, imageScore: 0.9 } },
+        { item: { id: 2, category: "Accessories" }, unifiedMatch: { id: 2, type: 'found', item: { id: 2 } as any, confidenceScore: 0, textScore: 0.2, imageScore: 0.1 } },
+        { item: { id: 3, category: "Electronics" }, unifiedMatch: { id: 3, type: 'found', item: { id: 3 } as any, confidenceScore: 0, textScore: 0.9, imageScore: 0.9 } }
       ]
     }
   ];

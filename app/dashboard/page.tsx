@@ -2,7 +2,7 @@
 
 import Link from "next/link"
 import { useEffect, useState } from "react"
-import { Plus, MapPin, Search, FileText, TrendingUp, Users } from "lucide-react"
+import { Plus, MapPin, Search, FileText, TrendingUp } from "lucide-react"
 import { Button } from "@/components/ui/button"
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card"
 import { Badge } from "@/components/ui/badge"
@@ -11,15 +11,34 @@ import { cn } from "@/lib/utils"
 import { supabase } from "@/lib/supabase"
 import { useSession } from "@/components/providers/SessionProvider"
 
+interface RecentReport {
+  id: string
+  itemId: number
+  itemType: string
+  title: string
+  type: string
+  status: string
+  time: string
+}
+
 export default function DashboardPage() {
-  const [recentReports, setRecentReports] = useState<any[]>([]);
+  const [recentReports, setRecentReports] = useState<RecentReport[]>([]);
   const [totalLostItems, setTotalLostItems] = useState(0);
   const [totalFoundItems, setTotalFoundItems] = useState(0);
-  const [loading, setLoading] = useState(true);
-  const { user } = useSession();
+  const { user, isGuest } = useSession();
 
   useEffect(() => {
     const fetchData = async () => {
+      if (isGuest) {
+        setRecentReports([
+          { id: '#RP1248', itemId: 1, itemType: 'lost', title: 'Blue Backpack', type: 'Lost', status: 'Open', time: 'Just now' },
+          { id: '#RP1249', itemId: 2, itemType: 'found', title: 'Car Keys', type: 'Found', status: 'Open', time: '2 hours ago' },
+        ]);
+        setTotalLostItems(42);
+        setTotalFoundItems(38);
+        return;
+      }
+      
       try {
         // Fetch recent lost items
         const { data: lostItems } = await supabase
@@ -68,13 +87,11 @@ export default function DashboardPage() {
         setTotalFoundItems(foundCount || 0);
       } catch (error) {
         console.error("Error fetching data:", error);
-      } finally {
-        setLoading(false);
       }
     };
 
     fetchData();
-  }, [user]);
+  }, [user, isGuest]);
 
   const stats = [
     {

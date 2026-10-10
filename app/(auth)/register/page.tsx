@@ -2,7 +2,7 @@
 
 export const dynamic = "force-dynamic";
 
-import { useState } from "react";
+import { useState, Suspense } from "react";
 import { useForm } from "react-hook-form";
 import { z } from "zod";
 import { zodResolver } from "@hookform/resolvers/zod";
@@ -37,7 +37,7 @@ const registerSchema = z
 
 type RegisterFormValues = z.infer<typeof registerSchema>;
 
-export default function RegisterPage() {
+function RegisterContent() {
   const [showPassword, setShowPassword] = useState(false);
   const [showConfirmPassword, setShowConfirmPassword] = useState(false);
   const [isLoading, setIsLoading] = useState(false);
@@ -65,17 +65,32 @@ export default function RegisterPage() {
     setSuccess(null);
 
     try {
-      const { error } = await supabase.auth.signUp({
+      const { data: signUpData, error } = await supabase.auth.signUp({
         email: data.email,
         password: data.password,
         options: {
           emailRedirectTo: `${window.location.origin}${redirectTo}`,
         },
       });
+      
       if (error) throw error;
+      
+      if (signUpData?.user?.identities?.length === 0) {
+        setError("An account with this email already exists.");
+        return;
+      }
+      
       setSuccess("Registration successful! Please check your email to verify your account.");
     } catch (err: unknown) {
-      setError(err instanceof Error ? err.message : "An error occurred during registration");
+      if (err instanceof Error) {
+        if (err.message.includes("Failed to fetch")) {
+          setError("Unable to connect to the authentication service. Please check your internet connection or verify that the Supabase instance is running and accessible.");
+        } else {
+          setError(err.message);
+        }
+      } else {
+        setError("An error occurred during registration.");
+      }
     } finally {
       setIsLoading(false);
     }
@@ -257,5 +272,13 @@ export default function RegisterPage() {
         </CardFooter>
       </Card>
     </div>
+  );
+}
+
+export default function RegisterPage() {
+  return (
+    <Suspense fallback={<div className="flex justify-center items-center p-8"><Loader2 className="h-8 w-8 animate-spin text-muted-foreground" /></div>}>
+      <RegisterContent />
+    </Suspense>
   );
 }

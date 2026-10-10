@@ -7,21 +7,51 @@ import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/com
 import { Badge } from "@/components/ui/badge"
 import { Button } from "@/components/ui/button"
 import { supabase } from "@/lib/supabase"
-import { findUnifiedMatches, SuggestedMatch } from "@/lib/ai"
+import { findUnifiedMatches, SuggestedMatch, MatchItem } from "@/lib/ai"
 import Link from "next/link"
+import { useSession } from "@/components/providers/SessionProvider"
+
+interface ItemDetails {
+  id?: number | string
+  item_name?: string
+  status?: string
+  description?: string
+  category?: string
+  color?: string
+  brand?: string
+  reward?: string
+  building?: string
+  location?: string
+  date_lost?: string
+  date_found?: string
+  time_lost?: string
+  time_found?: string
+  images?: string[]
+}
 
 export default function ItemDetailPage() {
   const params = useParams()
   const router = useRouter()
-  const [item, setItem] = useState<any>(null)
+  const [item, setItem] = useState<ItemDetails | null>(null)
   const [suggestedMatches, setSuggestedMatches] = useState<SuggestedMatch[]>([])
   const [loading, setLoading] = useState(true)
   const [selectedImage, setSelectedImage] = useState<string | null>(null)
   const { type, id } = params
+  const { isGuest } = useSession()
 
   useEffect(() => {
     const fetchItem = async () => {
       setLoading(true)
+      if (isGuest && (id === '1' || id === '2')) {
+        const mockItem = id === '1' 
+          ? { id: '1', item_name: 'Blue Backpack', status: 'Open', description: 'A blue backpack left in the library', category: 'Bags', color: 'Blue', building: 'Library', location: 'Second floor reading room', date_lost: '2023-10-01', time_lost: '10:00 AM' }
+          : { id: '2', item_name: 'Car Keys', status: 'Open', description: 'Found a set of car keys on a red lanyard', category: 'Keys', color: 'Silver', building: 'Student Center', location: 'Near the cafeteria entrance', date_found: '2023-10-02', time_found: '11:00 AM' };
+        setItem(mockItem);
+        setSuggestedMatches([{ id: 'mock-1', type: type === 'lost' ? 'found' : 'lost', item: { id: 'mock-1', item_name: 'Keys', description: 'Keys found' } as MatchItem, confidenceScore: 0.85 }]);
+        setLoading(false);
+        return;
+      }
+
       const table = type === "lost" ? "lost_items" : "found_items"
       const { data } = await supabase.from(table).select("*").eq("id", id).single()
       setItem(data)
@@ -38,7 +68,7 @@ export default function ItemDetailPage() {
     if (id && type) {
       fetchItem()
     }
-  }, [id, type])
+  }, [id, type, isGuest])
 
   if (loading) {
     return (
@@ -233,7 +263,7 @@ export default function ItemDetailPage() {
                       <div className="flex gap-4">
                         {hasImage && (
                            <div className="flex-shrink-0 w-16 h-16 bg-muted rounded-md overflow-hidden">
-                             <img src={match.item.images[0]} alt="Match image" className="w-full h-full object-cover" />
+                             <img src={match.item.images?.[0]} alt="Match image" className="w-full h-full object-cover" />
                            </div>
                         )}
                         <div className="flex-1 min-w-0">

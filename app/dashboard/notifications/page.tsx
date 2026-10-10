@@ -1,6 +1,6 @@
 "use client"
 
-import { useState, useEffect } from "react"
+import { useState, useEffect, useCallback } from "react"
 import {
   Bell,
   CheckCheck,
@@ -10,7 +10,8 @@ import {
   MessageSquare,
   Search,
   Loader2,
-  Inbox
+  Inbox,
+  type LucideIcon
 } from "lucide-react"
 import { Button } from "@/components/ui/button"
 import { Card, CardContent, CardHeader, CardTitle, CardDescription } from "@/components/ui/card"
@@ -31,7 +32,7 @@ interface Notification {
   related_type?: string
 }
 
-const typeIcons: Record<string, any> = {
+const typeIcons: Record<string, LucideIcon> = {
   match: Gift,
   message: MessageSquare,
   alert: AlertCircle,
@@ -119,7 +120,7 @@ export default function NotificationsPage() {
   const [loading, setLoading] = useState(true)
   const [filter, setFilter] = useState<"all" | "unread" | "read">("all")
 
-  const fetchNotifications = async () => {
+  const fetchNotifications = useCallback(async () => {
     if (!user) {
       setNotifications(fallbackNotifications)
       setLoading(false)
@@ -145,11 +146,11 @@ export default function NotificationsPage() {
     } finally {
       setLoading(false)
     }
-  }
+  }, [user])
 
   useEffect(() => {
     fetchNotifications()
-  }, [user])
+  }, [fetchNotifications])
 
   const markAsRead = async (id: number) => {
     const notif = notifications.find((n) => n.id === id)

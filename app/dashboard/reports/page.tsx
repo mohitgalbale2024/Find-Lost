@@ -2,12 +2,22 @@
 
 import Link from "next/link"
 import { useEffect, useState } from "react"
-import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card"
+import { Card, CardContent } from "@/components/ui/card"
 import { Badge } from "@/components/ui/badge"
 import { supabase } from "@/lib/supabase"
 
+interface RecentReport {
+  id: string
+  itemId: number
+  itemType: string
+  title: string
+  type: string
+  status: string
+  date: string
+}
+
 export default function ReportsPage() {
-  const [recentReports, setRecentReports] = useState<any[]>([])
+  const [recentReports, setRecentReports] = useState<RecentReport[]>([])
   const [loading, setLoading] = useState(true)
 
   useEffect(() => {

@@ -72,7 +72,7 @@ export async function generateAndUpdateEmbedding(type: "lost" | "found", itemId:
     }
 
     if (semantic_embedding || image_embedding) {
-      const updatePayload: any = {};
+      const updatePayload: { semantic_embedding?: number[]; image_embedding?: number[] } = {};
       if (semantic_embedding) updatePayload.semantic_embedding = semantic_embedding;
       if (image_embedding) updatePayload.image_embedding = image_embedding;
 

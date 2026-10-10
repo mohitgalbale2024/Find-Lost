@@ -126,7 +126,7 @@ function ConfidenceBadge({ score }: { score: number }) {
       : "secondary"
   return (
     <Badge
-      variant={variant as any}
+      variant={variant as "success" | "default" | "warning" | "outline" | "secondary"}
       className={cn(
         "text-[11px] font-semibold tracking-wide",
         score >= 30 && score < 55 && "border-amber-400/70 text-amber-700 bg-amber-50 hover:bg-amber-50"

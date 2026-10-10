@@ -3,15 +3,24 @@
 import { DashboardSidebar, MobileSidebar } from "@/components/dashboard/sidebar"
 import { TopNavbar } from "@/components/dashboard/top-nav"
 import { TooltipProvider } from "@/components/ui/tooltip"
+import { useSession } from "@/components/providers/SessionProvider"
 
 export default function DashboardLayout({
   children,
 }: Readonly<{
   children: React.ReactNode
 }>) {
+  const { isGuest } = useSession();
+
   return (
     <TooltipProvider>
-      <div className="min-h-screen flex">
+      <div className="min-h-screen flex flex-col">
+        {isGuest && (
+          <div className="bg-amber-500 text-amber-950 px-4 py-2 text-center text-sm font-semibold sticky top-0 z-50 shadow-md">
+            Guest Mode — Test Data Only. Real reporting and messaging are disabled.
+          </div>
+        )}
+        <div className="flex-1 flex min-w-0">
         {/* Desktop Sidebar */}
         <div className="hidden md:flex">
           <DashboardSidebar />
@@ -30,6 +39,7 @@ export default function DashboardLayout({
             {children}
           </main>
         </div>
+      </div>
       </div>
     </TooltipProvider>
   )

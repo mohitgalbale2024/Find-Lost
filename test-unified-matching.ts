@@ -4,14 +4,14 @@ async function runTests() {
   console.log("Starting Unified Matching Tests...");
 
   const textMatches: SuggestedMatch[] = [
-    { id: 1, type: 'lost', item: { item_name: 'Keys' }, confidenceScore: 0.8 },
-    { id: 2, type: 'lost', item: { item_name: 'Wallet' }, confidenceScore: 0.6 },
-    { id: 4, type: 'lost', item: { item_name: 'Phone' }, confidenceScore: 0.5 },
+    { id: 1, type: 'lost', item: { item_name: 'Keys' } as any, confidenceScore: 0.8 },
+    { id: 2, type: 'lost', item: { item_name: 'Wallet' } as any, confidenceScore: 0.6 },
+    { id: 4, type: 'lost', item: { item_name: 'Phone' } as any, confidenceScore: 0.5 },
   ];
 
   const visualMatches: SuggestedMatch[] = [
-    { id: 1, type: 'lost', item: { item_name: 'Keys' }, confidenceScore: 0.9 }, // Both scores
-    { id: 3, type: 'lost', item: { item_name: 'Bag' }, confidenceScore: 0.7 }, // Only visual
+    { id: 1, type: 'lost', item: { item_name: 'Keys' } as any, confidenceScore: 0.9 }, // Both scores
+    { id: 3, type: 'lost', item: { item_name: 'Bag' } as any, confidenceScore: 0.7 }, // Only visual
   ];
 
   const result = mergeUnifiedMatches(textMatches, visualMatches);

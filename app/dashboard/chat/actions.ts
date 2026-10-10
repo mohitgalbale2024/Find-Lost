@@ -73,7 +73,7 @@ export async function getOrCreateThreadId(): Promise<PersistResult<string>> {
       return { ok: false, error: authError?.message ?? "Not authenticated" }
     }
     const service = createServiceClient() ?? client
-    const { data: rows, error } = await (service as any)
+    const { data: rows, error } = await (service)
       .from("ai_chat_threads")
       .select("id")
       .eq("user_id", user.id)
@@ -82,7 +82,7 @@ export async function getOrCreateThreadId(): Promise<PersistResult<string>> {
     if (!error && rows?.length) {
       return { ok: true, data: String(rows[0].id) }
     }
-    const { data: inserted, error: insError } = await (service as any)
+    const { data: inserted, error: insError } = await (service)
       .from("ai_chat_threads")
       .insert({ user_id: user.id, title: "Chat with Finding AI" })
       .select("id")
@@ -102,23 +102,23 @@ export async function loadConversation(): Promise<PersistResult<LoadedConversati
     if (!thread.ok) return { ok: false, error: thread.error }
     const threadId = thread.data
     const service = createServiceClient() ?? (await createCookieAwareClient())
-    const { data, error } = await (service as any)
+    const { data, error } = await (service)
       .from("ai_chat_messages")
       .select("*")
       .eq("thread_id", threadId)
       .order("created_at", { ascending: true })
     if (error) return { ok: false, error: error.message ?? "Failed to load messages" }
-    const messages: PersistedChatMessage[] = (data ?? []).map((row: any) => ({
-      id: row.id,
+    const messages: PersistedChatMessage[] = (data ?? []).map((row: Record<string, unknown>) => ({
+      id: row.id as number | string,
       role: row.sender_role === "user" ? "user" : "assistant",
-      content: row.content ?? undefined,
+      content: (row.content as string) ?? undefined,
       image_ref: row.image_url
-        ? { url: row.image_url, name: row.image_url.split("/").pop() ?? "attached-image" }
+        ? { url: row.image_url as string, name: (row.image_url as string).split("/").pop() ?? "attached-image" }
         : undefined,
-      matches: row.matches ?? undefined,
-      follow_up_questions: row.follow_up_questions ?? undefined,
-      suggestions: row.suggestions ?? undefined,
-      created_at: row.created_at,
+      matches: (row.matches as AIResponse["matches"]) ?? undefined,
+      follow_up_questions: (row.follow_up_questions as string[]) ?? undefined,
+      suggestions: (row.suggestions as string[]) ?? undefined,
+      created_at: row.created_at as string | undefined,
     }))
     return { ok: true, data: { thread_id: threadId, messages } }
   } catch (e) {
@@ -136,7 +136,7 @@ export async function appendUserMessage(
   if (!threadId) return { ok: false, error: "No chat thread" }
   try {
     const service = createServiceClient() ?? (await createCookieAwareClient())
-    const { error } = await (service as any).from("ai_chat_messages").insert({
+    const { error } = await (service).from("ai_chat_messages").insert({
       thread_id: threadId,
       sender_role: "user",
       content: payload.content ?? null,
@@ -156,11 +156,11 @@ export async function appendAssistantMessage(
   if (!threadId) return { ok: false, error: "No chat thread" }
   try {
     const service = createServiceClient() ?? (await createCookieAwareClient())
-    const { error } = await (service as any).from("ai_chat_messages").insert({
+    const { error } = await (service).from("ai_chat_messages").insert({
       thread_id: threadId,
       sender_role: "assistant",
       content: response.intro ?? null,
-      matches: response.matches?.length ? (response.matches as unknown as any) : null,
+      matches: response.matches?.length ? (response.matches as never) : null,
       follow_up_questions: response.follow_up_questions?.length ? response.follow_up_questions : null,
       suggestions: response.suggestions?.length ? response.suggestions : null,
     })

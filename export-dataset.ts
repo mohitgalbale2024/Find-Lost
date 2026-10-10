@@ -84,7 +84,7 @@ export function buildExportedDataset(rawInput: any[]): EvaluationQueryExport[] {
             const unifiedMatch: UnifiedMatch = {
                 id: c.unifiedMatch?.id ?? c.item.id,
                 type: c.unifiedMatch?.type || 'found',
-                item: item, // Use the sanitized item
+                item: item as any, // Use the sanitized item
                 confidenceScore: c.unifiedMatch?.confidenceScore ?? 0,
                 textScore: c.unifiedMatch?.textScore,
                 imageScore: c.unifiedMatch?.imageScore

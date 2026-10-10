@@ -120,7 +120,7 @@ export function ReportItemForm({ type }: ReportItemFormProps) {
     setImages((prev) => prev.filter((_, i) => i !== index))
   }
 
-  const { user } = useSession();
+  const { user, isGuest } = useSession();
 
   const onSubmit = async (data: ReportItemFormValues) => {
     console.log("Form submitted:", { ...data, images });
@@ -128,9 +128,14 @@ export function ReportItemForm({ type }: ReportItemFormProps) {
       alert("Please sign in to submit a report!");
       return;
     }
+    
+    if (isGuest) {
+      alert("Guest Mode: Submitting real reports is disabled. Please create an account to submit a report.");
+      return;
+    }
 
     try {
-      const insertData: any = {
+      const insertData: Record<string, unknown> = {
         user_id: user.id,
         item_name: data.itemName,
         category: data.category,

@@ -1,9 +1,8 @@
 // Supabase AI integration helpers
-import { supabase } from "./supabase";
 import { generateEmbedding, generateImageEmbedding, findSuggestedMatches, sendNotification } from "./ai";
 
 export async function processNewItem(
-  item: any,
+  item: { item_name?: string; description?: string; color?: string; brand?: string; images?: string[] } & Record<string, unknown>,
   itemType: "lost" | "found",
   userId: string
 ) {

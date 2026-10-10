@@ -1,24 +1,8 @@
 import { GoogleGenerativeAI, HarmBlockThreshold, HarmCategory } from "@google/generative-ai"
 import { createClient } from "@supabase/supabase-js"
-import { createServerClient, type CookieOptions } from "@supabase/ssr"
-import { NextResponse, type NextRequest } from "next/server"
-import { NextRequest as _NextRequest } from "next/server"
+import { createServerClient } from "@supabase/ssr"
 import { cookies } from "next/headers"
 import { z } from "zod"
-
-type CookieStoreLike = {
-  getAll(): Array<{ name: string; value: string }>
-}
-
-type SSRServerClientOpts = {
-  cookies: {
-    getAll(): Array<{ name: string; value: string }> | Promise<Array<{ name: string; value: string }>>
-    setAll(
-      cookiesToSet: Array<{ name: string; value: string; options?: CookieOptions }>
-    ): void | Promise<void>
-  }
-  auth?: { persistSession?: boolean; autoRefreshToken?: boolean }
-}
 
 const geminiApiKey = process.env.GOOGLE_API_KEY
 const supabaseUrl = process.env.NEXT_PUBLIC_SUPABASE_URL
@@ -163,7 +147,7 @@ export async function analyzeImage(image: ChatImageInput): Promise<VisionAnalysi
     const json = JSON.parse(text)
     const parsed = VISION_SCHEMA.parse(json)
     return parsed
-  } catch (_err) {
+  } catch {
     return {
       raw_summary: "(Image attached — vision analysis unavailable at the moment. Please describe the item too.)",
       contents: [],
@@ -327,7 +311,7 @@ export async function analyzeUserMessage(message: string, history: Array<{ role:
     const text = res.response.text().trim()
     const json = JSON.parse(text)
     parsed = ItemDetailsSchema.parse(json)
-  } catch (_err) {
+  } catch {
     const fallback = fallbackExtract(message)
     parsed = ItemDetailsSchema.parse(fallback)
   }
@@ -681,7 +665,7 @@ export async function rankMatches(
     return { hit, description_score, brand_score, color_score, location_score, date_score }
   })
 
-  let visualResults: Record<string, { score: VisualComparison | null; imageIndex: number }> = {}
+  const visualResults: Record<string, { score: VisualComparison | null; imageIndex: number }> = {}
   if (userImage && baseRanked.some(r => r.hit.images?.length > 0)) {
     const combinedScore = (r: typeof baseRanked[number]) =>
       r.description_score * 0.38 + r.color_score * 0.18 + r.brand_score * 0.14 + r.location_score * 0.18 + r.date_score * 0.12
@@ -872,7 +856,7 @@ export async function generateAIResponse(
   if (image) {
     try {
       vision = await analyzeImage(image)
-    } catch (_e) {
+    } catch {
       vision = null
     }
   }
@@ -885,7 +869,7 @@ export async function generateAIResponse(
   let extracted: ItemDetails
   try {
     extracted = await analyzeUserMessage(combinedMessage, history)
-  } catch (err) {
+  } catch {
     const summary = combinedMessage.slice(0, 320)
     extracted = ItemDetailsSchema.parse({
       intent: "general",
@@ -925,7 +909,7 @@ export async function generateAIResponse(
   let hits: SearchHit[] = []
   try {
     hits = await searchMatchingReports(extracted)
-  } catch (_err) {
+  } catch {
     hits = []
   }
 

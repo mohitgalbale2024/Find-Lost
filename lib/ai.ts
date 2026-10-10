@@ -12,14 +12,16 @@ env.allowLocalModels = false;
 // We use a singleton class for the pipeline to avoid re-initializing it on every request
 import type { PipelineType } from '@xenova/transformers';
 
+type ExtractorFn = (input: unknown, options?: Record<string, unknown>) => Promise<{ data: Iterable<number> | ArrayLike<number> }>;
+
 class PipelineSingleton {
     static task: PipelineType = 'feature-extraction';
     static model = 'Xenova/all-MiniLM-L6-v2';
-    static instance: any = null;
+    static instance: ExtractorFn | null = null;
 
-    static async getInstance(progress_callback: any = null) {
+    static async getInstance(progress_callback: ((info: unknown) => void) | undefined = undefined): Promise<ExtractorFn> {
         if (this.instance === null) {
-            this.instance = pipeline(this.task, this.model, { progress_callback });
+            this.instance = await pipeline(this.task, this.model, { progress_callback }) as unknown as ExtractorFn;
         }
         return this.instance;
     }
@@ -63,17 +65,18 @@ export function cosineSimilarity(a: number[], b: number[]): number {
 class ImagePipelineSingleton {
     static task: PipelineType = 'image-feature-extraction';
     static model = 'Xenova/clip-vit-base-patch32';
-    static instance: any = null;
+    static instance: ExtractorFn | null = null;
 
-    static async getInstance(progress_callback: any = null) {
+    static async getInstance(progress_callback: ((info: unknown) => void) | undefined = undefined): Promise<ExtractorFn> {
         if (this.instance === null) {
-            this.instance = pipeline(this.task, this.model, { progress_callback });
+            this.instance = await pipeline(this.task, this.model, { progress_callback }) as unknown as ExtractorFn;
         }
         return this.instance;
     }
 }
 
-export async function extractTextFromImage(imageUrl: string): Promise<string> {
+// eslint-disable-next-line @typescript-eslint/no-unused-vars
+export async function extractTextFromImage(_imageUrl: string): Promise<string> {
   // Mock OCR
   return "Extracted text from image (mock)";
 }
@@ -117,15 +120,28 @@ export async function generateImageEmbedding(imageBase64: string): Promise<numbe
   }
 }
 
+export interface MatchItem {
+  id: string | number;
+  item_name?: string;
+  description?: string;
+  category?: string;
+  images?: string[];
+  created_at?: string;
+  status?: string;
+  date_lost?: string;
+  date_found?: string;
+  [key: string]: unknown;
+}
+
 export interface SuggestedMatch {
   id: string | number;
   type: "lost" | "found";
-  item: any;
+  item: MatchItem;
   confidenceScore: number;
 }
 
 export async function findSuggestedMatches(
-  newItem: any,
+  newItem: Record<string, unknown>,
   itemType: "lost" | "found"
 ): Promise<SuggestedMatch[]> {
   const targetTable = itemType === "lost" ? "found_items" : "lost_items";
@@ -162,7 +178,7 @@ export async function findSuggestedMatches(
     return [];
   }
 
-  const ids = matches.map((m: any) => m.id);
+  const ids = matches.map((m: { id: string | number }) => m.id);
   const { data: items } = await supabase.from(targetTable).select("*").in("id", ids);
 
   if (!items) return [];
@@ -170,16 +186,16 @@ export async function findSuggestedMatches(
   const itemMap = new Map();
   items.forEach(item => itemMap.set(item.id, item));
 
-  return matches.map((m: any) => ({
+  return matches.map((m: { id: string | number; similarity: number }) => ({
     id: m.id,
     type: targetType,
     item: itemMap.get(m.id),
     confidenceScore: m.similarity
-  })).filter((m: any) => m.item);
+  })).filter((m: SuggestedMatch) => m.item);
 }
 
 export async function findVisualMatches(
-  newItem: any,
+  newItem: Record<string, unknown>,
   itemType: "lost" | "found"
 ): Promise<SuggestedMatch[]> {
   const targetTable = itemType === "lost" ? "found_items" : "lost_items";
@@ -200,7 +216,7 @@ export async function findVisualMatches(
     return [];
   }
 
-  const ids = matches.map((m: any) => m.id);
+  const ids = matches.map((m: { id: string | number }) => m.id);
   const { data: items } = await supabase.from(targetTable).select("*").in("id", ids);
 
   if (!items) return [];
@@ -209,12 +225,12 @@ export async function findVisualMatches(
   items.forEach(item => itemMap.set(item.id, item));
 
   // Deduplicate and map
-  return matches.map((m: any) => ({
+  return matches.map((m: { id: string | number; similarity: number }) => ({
     id: m.id,
     type: targetType,
     item: itemMap.get(m.id),
     confidenceScore: m.similarity
-  })).filter((m: any) => m.item);
+  })).filter((m: SuggestedMatch) => m.item);
 }
 
 export interface UnifiedMatch extends SuggestedMatch {
@@ -258,7 +274,7 @@ export function mergeUnifiedMatches(textMatches: SuggestedMatch[], visualMatches
 }
 
 export async function findUnifiedMatches(
-  newItem: any,
+  newItem: Record<string, unknown>,
   itemType: "lost" | "found"
 ): Promise<UnifiedMatch[]> {
   // Retrieve semantic text candidates and visual image candidates in parallel

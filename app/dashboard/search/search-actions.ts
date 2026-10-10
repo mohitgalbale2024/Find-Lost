@@ -32,8 +32,8 @@ export async function performSemanticSearch(query: string) {
     }
 
     // Prepare arrays to store results
-    let lostItems: any[] = [];
-    let foundItems: any[] = [];
+    let lostItems: Record<string, unknown>[] = [];
+    let foundItems: Record<string, unknown>[] = [];
     
     // Map to keep track of similarity scores for sorting
     const similarityMap = new Map<string, number>();
@@ -55,20 +55,20 @@ export async function performSemanticSearch(query: string) {
       });
 
       if (!lostError && lostMatches && lostMatches.length > 0) {
-        const ids = lostMatches.map((m: any) => m.id);
+        const ids = lostMatches.map((m: { id: string | number }) => m.id);
         const { data } = await client.from("lost_items").select("*").in("id", ids);
         if (data) {
           lostItems = [...lostItems, ...data];
-          lostMatches.forEach((m: any) => similarityMap.set(`lost_${m.id}`, m.similarity));
+          lostMatches.forEach((m: { id: string | number; similarity: number }) => similarityMap.set(`lost_${m.id}`, m.similarity));
         }
       }
 
       if (!foundError && foundMatches && foundMatches.length > 0) {
-        const ids = foundMatches.map((m: any) => m.id);
+        const ids = foundMatches.map((m: { id: string | number }) => m.id);
         const { data } = await client.from("found_items").select("*").in("id", ids);
         if (data) {
           foundItems = [...foundItems, ...data];
-          foundMatches.forEach((m: any) => similarityMap.set(`found_${m.id}`, m.similarity));
+          foundMatches.forEach((m: { id: string | number; similarity: number }) => similarityMap.set(`found_${m.id}`, m.similarity));
         }
       }
     }

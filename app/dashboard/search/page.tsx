@@ -22,6 +22,7 @@ import {
   SheetTrigger,
 } from "@/components/ui/sheet"
 import { supabase } from "@/lib/supabase"
+import { useSession } from "@/components/providers/SessionProvider"
 
 // Categories and buildings for filters
 const categories = [
@@ -53,8 +54,22 @@ const types = ["All", "Lost", "Found"]
 
 const ITEMS_PER_PAGE = 12
 
+interface SearchItem {
+  id: number | string
+  type: string
+  itemName: string
+  description?: string
+  category?: string
+  building?: string
+  status?: string
+  date?: string
+  time?: string
+  color?: string
+  created_at: string
+}
+
 export default function SearchPage() {
-  const [allItems, setAllItems] = useState<any[]>([])
+  const [allItems, setAllItems] = useState<SearchItem[]>([])
   const [loading, setLoading] = useState(true)
   const [searchQuery, setSearchQuery] = useState("")
   const [selectedCategory, setSelectedCategory] = useState("All")
@@ -64,14 +79,24 @@ export default function SearchPage() {
   const [selectedDate, setSelectedDate] = useState("")
   const [currentPage, setCurrentPage] = useState(1)
 
-  const [isPending, startTransition] = useState(false);
-  const [semanticResults, setSemanticResults] = useState<any[] | null>(null);
+  const [, startTransition] = useState(false);
+  const [semanticResults, setSemanticResults] = useState<SearchItem[] | null>(null);
   const searchRequestId = useRef(0);
+  const { isGuest } = useSession();
 
   // Fetch all items from Supabase initially
   useEffect(() => {
     const fetchItems = async () => {
       setLoading(true)
+      if (isGuest) {
+        setAllItems([
+          { id: '1', type: 'Lost', itemName: 'Blue Backpack', category: 'Bags', building: 'Library', date: '2023-10-01', time: '10:00 AM', status: 'Open', created_at: new Date().toISOString() },
+          { id: '2', type: 'Found', itemName: 'Car Keys', category: 'Keys', building: 'Student Center', date: '2023-10-02', time: '11:00 AM', status: 'Open', created_at: new Date().toISOString() },
+        ])
+        setLoading(false)
+        return
+      }
+
       try {
         const [lostRes, foundRes] = await Promise.all([
           supabase.from("lost_items").select("*"),
@@ -107,7 +132,7 @@ export default function SearchPage() {
       }
     }
     fetchItems()
-  }, [])
+  }, [isGuest])
 
   // Handle semantic search debouncing
   useEffect(() => {
@@ -120,6 +145,21 @@ export default function SearchPage() {
     }
     const timeoutId = setTimeout(async () => {
       startTransition(true);
+      if (isGuest) {
+        // Mock semantic search for guests
+        if (currentRequestId === searchRequestId.current) {
+          const lowerQuery = searchQuery.toLowerCase();
+          setSemanticResults(
+            allItems.filter(item => 
+              item.itemName.toLowerCase().includes(lowerQuery) || 
+              (item.description && item.description.toLowerCase().includes(lowerQuery))
+            )
+          );
+          startTransition(false);
+        }
+        return;
+      }
+
       try {
         const { performSemanticSearch } = await import("./search-actions");
         const result = await performSemanticSearch(searchQuery);
@@ -142,7 +182,7 @@ export default function SearchPage() {
     }, 500);
     
     return () => clearTimeout(timeoutId);
-  }, [searchQuery]);
+  }, [searchQuery, isGuest, allItems]);
 
   // Filter items
   const sourceItems = searchQuery.trim() && semanticResults ? semanticResults : allItems;
@@ -210,7 +250,6 @@ export default function SearchPage() {
                   setSelectedType={setSelectedType}
                   selectedDate={selectedDate}
                   setSelectedDate={setSelectedDate}
-                  resetFilters={resetFilters}
                 />
               </div>
             </SheetContent>
@@ -242,7 +281,6 @@ export default function SearchPage() {
                 setSelectedType={setSelectedType}
                 selectedDate={selectedDate}
                 setSelectedDate={setSelectedDate}
-                resetFilters={resetFilters}
               />
             </CardContent>
           </Card>
@@ -403,7 +441,6 @@ function Filters({
   setSelectedType,
   selectedDate,
   setSelectedDate,
-  resetFilters,
 }: {
   selectedCategory: string
   setSelectedCategory: (value: string) => void
@@ -415,7 +452,6 @@ function Filters({
   setSelectedType: (value: string) => void
   selectedDate: string
   setSelectedDate: (value: string) => void
-  resetFilters: () => void
 }) {
   return (
     <>
@@ -499,7 +535,7 @@ function Filters({
 }
 
 // Item Card Component
-function ItemCard({ item }: { item: any }) {
+function ItemCard({ item }: { item: SearchItem }) {
   return (
     <Link href={`/dashboard/reports/${item.type.toLowerCase()}/${item.id}`}>
       <Card className="hover:shadow-md transition-shadow">

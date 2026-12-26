@@ -1,0 +1,166 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  :root {
+    --background: 210 40% 98%;
+    --foreground: 222 47% 11%;
+    --card: 0 0% 100%;
+    --card-foreground: 222 47% 11%;
+    --popover: 0 0% 100%;
+    --popover-foreground: 222 47% 11%;
+
+    --primary: 221 83% 53%;
+    --primary-hover: 224 76% 48%;
+    --primary-foreground: 0 0% 100%;
+    --secondary: 243 75% 59%;
+    --secondary-foreground: 0 0% 100%;
+
+    --muted: 210 40% 96%;
+    --muted-foreground: 215 16% 47%;
+    --accent: 210 40% 94%;
+    --accent-foreground: 222 47% 11%;
+    --destructive: 0 84% 60%;
+    --destructive-foreground: 0 0% 100%;
+    --success: 160 84% 39%;
+    --success-foreground: 0 0% 100%;
+    --warning: 38 92% 50%;
+    --warning-foreground: 222 47% 11%;
+    --info: 199 89% 48%;
+    --info-foreground: 0 0% 100%;
+
+    --border: 214 32% 91%;
+    --input: 213 27% 84%;
+    --ring: 221 83% 53%;
+
+    --chart-1: 221 83% 53%;
+    --chart-2: 243 75% 59%;
+    --chart-3: 160 84% 39%;
+    --chart-4: 38 92% 50%;
+    --chart-5: 215 16% 47%;
+
+    --radius: 0.875rem;
+    --radius-button: 0.875rem;
+    --radius-input: 0.875rem;
+    --radius-card: 1.25rem;
+
+    --sidebar: 0 0% 100%;
+    --sidebar-foreground: 215 16% 47%;
+    --sidebar-accent: 221 83% 96%;
+    --sidebar-accent-foreground: 221 83% 53%;
+    --sidebar-border: 214 32% 91%;
+    --sidebar-ring: 221 83% 53%;
+  }
+
+  .dark {
+    --background: 222 47% 6%;
+    --foreground: 210 40% 98%;
+    --card: 222 47% 9%;
+    --card-foreground: 210 40% 98%;
+    --popover: 222 47% 9%;
+    --popover-foreground: 210 40% 98%;
+    --primary: 221 83% 60%;
+    --primary-hover: 224 76% 55%;
+    --primary-foreground: 222 47% 11%;
+    --secondary: 243 75% 65%;
+    --secondary-foreground: 0 0% 100%;
+    --muted: 217 33% 14%;
+    --muted-foreground: 215 16% 65%;
+    --accent: 217 33% 17%;
+    --accent-foreground: 210 40% 98%;
+    --destructive: 0 72% 51%;
+    --destructive-foreground: 210 40% 98%;
+    --success: 160 72% 42%;
+    --success-foreground: 210 40% 98%;
+    --warning: 38 92% 50%;
+    --warning-foreground: 210 40% 98%;
+    --info: 199 89% 55%;
+    --info-foreground: 210 40% 98%;
+    --border: 217 33% 18%;
+    --input: 217 33% 22%;
+    --ring: 221 83% 60%;
+    --chart-1: 221 83% 60%;
+    --chart-2: 243 75% 65%;
+    --chart-3: 160 72% 45%;
+    --chart-4: 38 92% 55%;
+    --chart-5: 215 16% 60%;
+    --sidebar: 222 47% 8%;
+    --sidebar-foreground: 215 16% 65%;
+    --sidebar-accent: 221 83% 18%;
+    --sidebar-accent-foreground: 221 83% 80%;
+    --sidebar-border: 217 33% 16%;
+    --sidebar-ring: 221 83% 60%;
+  }
+}
+
+@layer base {
+  * {
+    @apply border-border;
+  }
+  html {
+    scroll-behavior: smooth;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+    text-rendering: optimizeLegibility;
+  }
+  body {
+    @apply bg-background text-[hsl(var(--foreground))] font-sans antialiased;
+    letter-spacing: -0.01em;
+  }
+  h1,
+  h2,
+  h3,
+  h4,
+  h5,
+  h6 {
+    letter-spacing: -0.02em;
+  }
+  ::selection {
+    background-color: hsl(var(--primary) / 0.18);
+    color: hsl(var(--primary-hover));
+  }
+}
+
+@layer components {
+  .nav-glass {
+    background-color: rgb(255 255 255 / 0.8);
+    backdrop-filter: saturate(180%) blur(18px);
+    -webkit-backdrop-filter: saturate(180%) blur(18px);
+    border-bottom: 1px solid hsl(var(--border));
+  }
+
+  .sidebar-item {
+    @apply relative flex items-center gap-3 rounded-[12px] px-3 py-2.5 text-[14px] font-medium text-[hsl(var(--sidebar-foreground))] transition-all duration-200 hover:bg-[hsl(var(--sidebar-accent))] hover:text-[hsl(var(--sidebar-accent-foreground))];
+  }
+  .sidebar-item > svg {
+    @apply h-[18px] w-[18px] shrink-0;
+  }
+  .sidebar-item-active {
+    @apply bg-[hsl(var(--primary))] text-white shadow-[0_1px_2px_0_rgb(37_99_235/0.20),0_4px_12px_-4px_rgb(37_99_235/0.30)] hover:bg-[hsl(var(--primary-hover))] hover:text-white;
+  }
+  .sidebar-item-active > svg {
+    color: #fff !important;
+  }
+
+  .ai-card-gradient {
+    background-image: linear-gradient(135deg, hsl(var(--primary)) 0%, hsl(var(--secondary)) 100%);
+    @apply text-white shadow-[0_8px_24px_-8px_rgb(37_99_235/0.40)];
+  }
+}
+
+@layer utilities {
+  .tracking-display {
+    letter-spacing: -0.035em;
+  }
+  .nice-scroll::-webkit-scrollbar {
+    width: 10px;
+    height: 10px;
+  }
+  .nice-scroll::-webkit-scrollbar-thumb {
+    background: hsl(var(--border));
+    border-radius: 999px;
+    border: 2px solid transparent;
+    background-clip: padding-box;
+  }
+}

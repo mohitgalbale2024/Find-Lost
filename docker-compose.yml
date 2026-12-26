@@ -1,0 +1,81 @@
+# Find Lost AI — full stack (frontend + backend + AI service).
+#
+#   cp backend/.env.example backend/.env       # then fill in Atlas/Cloudinary/JWT values
+#   cp ai-service/.env.example ai-service/.env # then fill in Gemini + the shared internal token
+#   docker compose up --build
+#
+# The frontend is served at http://localhost:8080 and proxies /api to the backend.
+name: find-lost-ai
+
+services:
+  ai-service:
+    build:
+      context: ./ai-service
+    env_file:
+      - path: ./ai-service/.env
+        required: false
+    environment:
+      AI_SERVICE_HOST: 0.0.0.0
+      AI_SERVICE_PORT: 8000
+    # Kept off the public host by default; only the backend needs to reach it.
+    expose:
+      - "8000"
+    networks:
+      - flai
+    restart: unless-stopped
+
+  backend:
+    build:
+      context: ./backend
+    env_file:
+      - path: ./backend/.env
+        required: false
+    environment:
+      NODE_ENV: production
+      PORT: 5000
+      # Route AI calls to the compose service, not localhost.
+      AI_SERVICE_URL: http://ai-service:8000
+      CLIENT_ORIGINS: http://localhost:8080
+    ports:
+      - "5000:5000"
+    depends_on:
+      - ai-service
+    networks:
+      - flai
+    restart: unless-stopped
+
+  frontend:
+    build:
+      context: ./frontend
+      args:
+        VITE_API_URL: /api
+    ports:
+      - "8080:80"
+    depends_on:
+      - backend
+    networks:
+      - flai
+    restart: unless-stopped
+
+  # Optional local MongoDB for offline development only.
+  # MongoDB Atlas (with Vector Search) is the supported database — this service
+  # does NOT support Atlas Vector Search and is gated behind a compose profile.
+  # Start it with:  docker compose --profile local-db up
+  mongo:
+    image: mongo:7
+    profiles:
+      - local-db
+    ports:
+      - "27017:27017"
+    volumes:
+      - mongo-data:/data/db
+    networks:
+      - flai
+    restart: unless-stopped
+
+networks:
+  flai:
+    driver: bridge
+
+volumes:
+  mongo-data:

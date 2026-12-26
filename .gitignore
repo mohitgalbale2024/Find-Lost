@@ -38,3 +38,20 @@ next-env.d.ts
 # datasets
 /exported-*.json
 
+# ---- Find Lost AI subprojects ----
+frontend/node_modules
+frontend/dist
+backend/node_modules
+backend/coverage
+ai-service/.venv
+ai-service/.pytest_cache
+**/__pycache__/
+*.pyc
+
+# secrets (keep the .env.example templates committed)
+.env
+backend/.env
+frontend/.env
+ai-service/.env
+
+

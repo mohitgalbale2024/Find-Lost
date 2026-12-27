@@ -5,8 +5,10 @@ dotenv.config();
 /**
  * Centralised, validated environment configuration.
  * Fails fast in production when required secrets are missing.
+ * CLIENT_ORIGINS and AI_SERVICE_URL are included so the localhost fallbacks
+ * below can never be used silently in a production deployment.
  */
-const required = ["MONGODB_URI", "JWT_SECRET"];
+const required = ["MONGODB_URI", "JWT_SECRET", "CLIENT_ORIGINS", "AI_SERVICE_URL"];
 
 const env = {
   nodeEnv: process.env.NODE_ENV || "development",

@@ -13,6 +13,10 @@ import { apiLimiter } from "./middleware/rateLimit.js";
 export function createApp() {
   const app = express();
 
+  // Behind a single hosting proxy (Render/Vercel), trust one hop so client IPs
+  // and rate limiting read the real X-Forwarded-For value.
+  app.set("trust proxy", 1);
+
   // Security headers (allow cross-origin image embedding for Cloudinary assets).
   app.use(
     helmet({

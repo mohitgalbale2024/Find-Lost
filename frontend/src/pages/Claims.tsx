@@ -98,13 +98,13 @@ export default function Claims() {
   return (
     <div className="space-y-6">
       <div>
-        <h1 className="text-[26px] font-bold tracking-display text-[hsl(var(--foreground))]">Claims</h1>
+        <h1 className="text-[24px] font-semibold tracking-display text-[hsl(var(--foreground))]">Claims</h1>
         <p className="mt-1 text-[14px] text-[hsl(var(--muted-foreground))]">
           Ownership claims you've filed and claims others have filed on your found items.
         </p>
       </div>
 
-      <div className="inline-flex rounded-xl border border-border bg-card p-1">
+      <div className="inline-flex rounded-[10px] border border-border bg-card p-1">
         {TABS.map(({ value, label, icon: Icon }) => (
           <button
             key={value}
@@ -113,9 +113,9 @@ export default function Claims() {
               setPage(1);
             }}
             className={cn(
-              "inline-flex items-center gap-2 rounded-lg px-4 py-1.5 text-[13px] font-medium transition-colors",
+              "inline-flex items-center gap-2 rounded-[7px] px-4 py-1.5 text-[13px] font-medium transition-colors",
               tab === value
-                ? "bg-[hsl(var(--primary))] text-white"
+                ? "bg-[hsl(var(--primary))] text-[hsl(var(--primary-foreground))]"
                 : "text-[hsl(var(--muted-foreground))] hover:text-[hsl(var(--foreground))]"
             )}
           >

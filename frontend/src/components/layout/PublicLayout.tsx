@@ -22,22 +22,24 @@ export function PublicLayout() {
       <header className="nav-glass sticky top-0 z-40">
         <div className="container flex h-16 items-center justify-between">
           <Link to="/" className="flex items-center gap-2.5">
-            <div className="flex h-9 w-9 items-center justify-center rounded-xl bg-[hsl(var(--primary))] text-white shadow-button">
-              <PackageSearch className="h-5 w-5" />
+            <div className="flex h-8 w-8 items-center justify-center rounded-[9px] bg-[hsl(var(--primary))] text-[hsl(var(--primary-foreground))]">
+              <PackageSearch className="h-[18px] w-[18px]" />
             </div>
-            <span className="text-[16px] font-bold tracking-tight text-[hsl(var(--foreground))]">Find Lost AI</span>
+            <span className="font-display text-[15px] font-semibold tracking-tight text-[hsl(var(--foreground))]">
+              Find Lost AI
+            </span>
           </Link>
 
-          <nav className="hidden items-center gap-1 md:flex">
+          <nav className="hidden items-center gap-0.5 md:flex">
             {NAV.map(({ to, label }) => (
               <NavLink
                 key={to}
                 to={to}
                 className={({ isActive }) =>
                   cn(
-                    "rounded-lg px-3.5 py-2 text-[14px] font-medium transition-colors",
+                    "rounded-md px-3 py-2 text-[13.5px] font-medium transition-colors",
                     isActive
-                      ? "text-[hsl(var(--primary))]"
+                      ? "text-[hsl(var(--foreground))]"
                       : "text-[hsl(var(--muted-foreground))] hover:text-[hsl(var(--foreground))]"
                   )
                 }
@@ -106,11 +108,11 @@ export function PublicLayout() {
         <Outlet />
       </main>
 
-      <footer className="border-t border-border bg-[hsl(var(--muted))/0.35]">
+      <footer className="border-t border-border bg-[hsl(var(--muted))/0.4]">
         <div className="container flex flex-col items-center justify-between gap-3 py-8 sm:flex-row">
           <div className="flex items-center gap-2.5">
-            <div className="flex h-7 w-7 items-center justify-center rounded-lg bg-[hsl(var(--primary))] text-white">
-              <PackageSearch className="h-4 w-4" />
+            <div className="flex h-6 w-6 items-center justify-center rounded-[7px] bg-[hsl(var(--primary))] text-[hsl(var(--primary-foreground))]">
+              <PackageSearch className="h-3.5 w-3.5" />
             </div>
             <span className="text-[13px] font-semibold text-[hsl(var(--foreground))]">Find Lost AI</span>
           </div>

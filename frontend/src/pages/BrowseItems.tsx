@@ -136,7 +136,7 @@ export function BrowseItems({ type }: { type: ItemType }) {
   return (
     <div className="container py-10">
       <div className="mb-8 flex flex-col gap-2">
-        <h1 className="text-[28px] font-bold tracking-display text-[hsl(var(--foreground))]">
+        <h1 className="text-[24px] font-semibold tracking-display text-[hsl(var(--foreground))]">
           {isLost ? "Lost items" : "Found items"}
         </h1>
         <p className="text-[14px] text-[hsl(var(--muted-foreground))]">
@@ -160,7 +160,7 @@ export function BrowseItems({ type }: { type: ItemType }) {
           <SlidersHorizontal className="h-4 w-4" />
           Filters
           {activeFilterCount > 0 && (
-            <span className="ml-1 flex h-5 min-w-5 items-center justify-center rounded-full bg-[hsl(var(--primary))] px-1 text-[11px] font-bold text-white">
+            <span className="ml-1 flex h-5 min-w-5 items-center justify-center rounded-full bg-[hsl(var(--primary))] px-1 text-[11px] font-semibold text-[hsl(var(--primary-foreground))]">
               {activeFilterCount}
             </span>
           )}

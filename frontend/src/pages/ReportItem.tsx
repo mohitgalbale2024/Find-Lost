@@ -114,7 +114,7 @@ export function ReportItem({ type, editId }: { type: ItemType; editId?: string }
       </Button>
 
       <div className="mb-7">
-        <h1 className="text-[26px] font-bold tracking-display text-[hsl(var(--foreground))]">
+        <h1 className="text-[24px] font-semibold tracking-display text-[hsl(var(--foreground))]">
           {isEdit ? "Edit your report" : `Report a ${type} item`}
         </h1>
         <p className="mt-1.5 text-[14px] text-[hsl(var(--muted-foreground))]">

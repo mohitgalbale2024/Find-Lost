@@ -149,7 +149,7 @@ export default function MatchDetails() {
                 <span className="inline-flex h-7 w-7 items-center justify-center rounded-lg bg-[hsl(var(--secondary))/0.10] text-[hsl(var(--secondary))]">
                   <Sparkles className="h-4 w-4" />
                 </span>
-                <h1 className="text-[22px] font-bold tracking-display text-[hsl(var(--foreground))]">AI Match</h1>
+                <h1 className="text-[24px] font-semibold tracking-display text-[hsl(var(--foreground))]">AI Match</h1>
               </div>
               <p className="mt-1 max-w-xl text-[13.5px] leading-relaxed text-[hsl(var(--muted-foreground))]">
                 {match.reason || "This pairing was surfaced by the hybrid matching engine."}

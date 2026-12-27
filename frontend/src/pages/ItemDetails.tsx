@@ -217,7 +217,7 @@ export default function ItemDetails() {
             <ItemStatusBadge status={item.status} />
           </div>
 
-          <h1 className="text-[26px] font-bold tracking-display text-[hsl(var(--foreground))]">{item.title}</h1>
+          <h1 className="text-[24px] font-semibold tracking-display text-[hsl(var(--foreground))]">{item.title}</h1>
 
           <Card className="mt-5 hover:translate-y-0">
             <CardContent className="grid gap-4 p-6 pt-6 sm:grid-cols-2">

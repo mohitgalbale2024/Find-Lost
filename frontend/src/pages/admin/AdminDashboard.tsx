@@ -126,7 +126,7 @@ export default function AdminDashboard() {
     <div className="space-y-7">
       <div className="flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
         <div>
-          <h1 className="text-[26px] font-bold tracking-display text-[hsl(var(--foreground))]">Admin overview</h1>
+          <h1 className="text-[24px] font-semibold tracking-display text-[hsl(var(--foreground))]">Admin overview</h1>
           <p className="mt-1 text-[14px] text-[hsl(var(--muted-foreground))]">
             Live platform analytics, read directly from MongoDB.
           </p>

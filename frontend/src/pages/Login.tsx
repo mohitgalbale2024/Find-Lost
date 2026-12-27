@@ -35,23 +35,23 @@ export default function Login() {
 
   return (
     <div className="container flex flex-1 items-center justify-center py-16">
-      <div className="w-full max-w-[420px]">
+      <div className="w-full max-w-[400px]">
         <div className="mb-8 text-center">
-          <div className="mx-auto mb-4 flex h-12 w-12 items-center justify-center rounded-2xl bg-[hsl(var(--primary))] text-white shadow-button">
-            <PackageSearch className="h-6 w-6" />
+          <div className="mx-auto mb-4 flex h-11 w-11 items-center justify-center rounded-[12px] bg-[hsl(var(--primary))] text-[hsl(var(--primary-foreground))]">
+            <PackageSearch className="h-5 w-5" />
           </div>
-          <h1 className="text-[26px] font-bold tracking-display text-[hsl(var(--foreground))]">Welcome back</h1>
-          <p className="mt-1.5 text-[14px] text-[hsl(var(--muted-foreground))]">
+          <h1 className="text-[24px] font-semibold tracking-display text-[hsl(var(--foreground))]">Welcome back</h1>
+          <p className="mt-1.5 text-[13.5px] text-[hsl(var(--muted-foreground))]">
             Sign in to track your reports and AI matches.
           </p>
         </div>
 
         <form
           onSubmit={onSubmit}
-          className="rounded-card border border-border bg-card p-7 shadow-card"
+          className="rounded-card border border-border bg-card p-6 shadow-card"
         >
           {error && (
-            <div className="mb-5 flex items-start gap-2.5 rounded-xl border border-[hsl(var(--destructive))/0.25] bg-[hsl(var(--destructive))/0.07] px-3.5 py-3 text-[13px] text-[hsl(var(--destructive))]">
+            <div className="mb-5 flex items-start gap-2.5 rounded-[10px] border border-[hsl(var(--destructive))/0.25] bg-[hsl(var(--destructive))/0.07] px-3 py-2.5 text-[13px] text-[hsl(var(--destructive))]">
               <TriangleAlert className="mt-0.5 h-4 w-4 shrink-0" />
               <span>{error}</span>
             </div>
@@ -61,13 +61,13 @@ export default function Login() {
             <div className="space-y-2">
               <Label htmlFor="email">Email</Label>
               <div className="relative">
-                <Mail className="pointer-events-none absolute left-3.5 top-1/2 h-4 w-4 -translate-y-1/2 text-[hsl(var(--muted-foreground))]" />
+                <Mail className="pointer-events-none absolute left-3 top-1/2 h-4 w-4 -translate-y-1/2 text-[hsl(var(--muted-foreground))]" />
                 <Input
                   id="email"
                   type="email"
                   autoComplete="email"
                   placeholder="you@campus.edu"
-                  className="pl-10"
+                  className="pl-9"
                   value={email}
                   onChange={(e) => setEmail(e.target.value)}
                   required
@@ -78,13 +78,13 @@ export default function Login() {
             <div className="space-y-2">
               <Label htmlFor="password">Password</Label>
               <div className="relative">
-                <Lock className="pointer-events-none absolute left-3.5 top-1/2 h-4 w-4 -translate-y-1/2 text-[hsl(var(--muted-foreground))]" />
+                <Lock className="pointer-events-none absolute left-3 top-1/2 h-4 w-4 -translate-y-1/2 text-[hsl(var(--muted-foreground))]" />
                 <Input
                   id="password"
                   type="password"
                   autoComplete="current-password"
                   placeholder="••••••••"
-                  className="pl-10"
+                  className="pl-9"
                   value={password}
                   onChange={(e) => setPassword(e.target.value)}
                   required
@@ -99,7 +99,7 @@ export default function Login() {
           </Button>
         </form>
 
-        <p className="mt-6 text-center text-[14px] text-[hsl(var(--muted-foreground))]">
+        <p className="mt-6 text-center text-[13.5px] text-[hsl(var(--muted-foreground))]">
           New here?{" "}
           <Link to="/register" className="font-semibold text-[hsl(var(--primary))] hover:underline">
             Create an account

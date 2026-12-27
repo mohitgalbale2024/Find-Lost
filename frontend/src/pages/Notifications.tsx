@@ -96,7 +96,7 @@ export default function Notifications() {
     <div className="space-y-6">
       <div className="flex flex-col gap-4 sm:flex-row sm:items-center sm:justify-between">
         <div>
-          <h1 className="text-[26px] font-bold tracking-display text-[hsl(var(--foreground))]">Notifications</h1>
+          <h1 className="text-[24px] font-semibold tracking-display text-[hsl(var(--foreground))]">Notifications</h1>
           <p className="mt-1 text-[14px] text-[hsl(var(--muted-foreground))]">
             Updates on matches, claims and item status.
           </p>

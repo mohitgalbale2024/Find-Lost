@@ -60,7 +60,7 @@ export default function Matches() {
   return (
     <div className="space-y-6">
       <div>
-        <h1 className="text-[26px] font-bold tracking-display text-[hsl(var(--foreground))]">AI matches</h1>
+        <h1 className="text-[24px] font-semibold tracking-display text-[hsl(var(--foreground))]">AI matches</h1>
         <p className="mt-1 text-[14px] text-[hsl(var(--muted-foreground))]">
           Candidate pairings between your reports and the catalogue, ranked by an explainable confidence score.
         </p>

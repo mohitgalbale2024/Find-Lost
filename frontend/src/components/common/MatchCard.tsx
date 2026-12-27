@@ -11,7 +11,7 @@ function MiniItem({ item, label }: { item: Item; label: string }) {
   const thumb = item.images?.[0]?.url;
   return (
     <div className="flex min-w-0 flex-1 items-center gap-3">
-      <div className="relative h-14 w-14 shrink-0 overflow-hidden rounded-xl bg-[hsl(var(--muted))]">
+      <div className="relative h-14 w-14 shrink-0 overflow-hidden rounded-[10px] bg-[hsl(var(--muted))]">
         {thumb ? (
           <img src={thumb} alt={item.title} loading="lazy" className="h-full w-full object-cover" />
         ) : (
@@ -45,14 +45,14 @@ export function MatchCard({
   const content = (
     <div
       className={cn(
-        "rounded-card border border-border bg-card p-5 shadow-card transition-all duration-300 ease-soft-saas",
-        to && "hover:-translate-y-0.5 hover:shadow-card-hover",
+        "rounded-card border border-border bg-card p-5 shadow-card transition-colors duration-200",
+        to && "hover:border-[hsl(var(--foreground)/0.16)]",
         className
       )}
     >
       <div className="mb-4 flex items-start justify-between gap-4">
         <div className="flex items-center gap-2">
-          <span className="inline-flex h-7 w-7 items-center justify-center rounded-lg bg-[hsl(var(--secondary))/0.10] text-[hsl(var(--secondary))]">
+          <span className="inline-flex h-7 w-7 items-center justify-center rounded-[8px] bg-[hsl(var(--secondary)/0.10)] text-[hsl(var(--secondary))]">
             <Sparkles className="h-4 w-4" />
           </span>
           <div>
@@ -78,7 +78,7 @@ export function MatchCard({
       </div>
 
       {match.reason && (
-        <p className="mt-4 line-clamp-2 rounded-lg bg-[hsl(var(--muted))/0.5] px-3 py-2 text-[12px] leading-relaxed text-[hsl(var(--muted-foreground))]">
+        <p className="mt-4 line-clamp-2 rounded-[8px] bg-[hsl(var(--muted)/0.5)] px-3 py-2 text-[12px] leading-relaxed text-[hsl(var(--muted-foreground))]">
           {match.reason}
         </p>
       )}

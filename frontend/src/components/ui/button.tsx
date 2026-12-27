@@ -5,28 +5,24 @@ import { cva, type VariantProps } from "class-variance-authority";
 import { cn } from "@/lib/utils";
 
 const buttonVariants = cva(
-  "inline-flex items-center justify-center gap-2 whitespace-nowrap rounded-button text-sm font-medium ring-offset-background transition-all duration-200 ease-soft-saas focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 disabled:pointer-events-none disabled:opacity-50 active:scale-[0.985] [&_svg]:pointer-events-none [&_svg]:size-4 [&_svg]:shrink-0",
+  "inline-flex items-center justify-center gap-2 whitespace-nowrap rounded-button text-sm font-medium ring-offset-background transition-colors duration-150 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 disabled:pointer-events-none disabled:opacity-50 [&_svg]:pointer-events-none [&_svg]:size-4 [&_svg]:shrink-0",
   {
     variants: {
       variant: {
-        default:
-          "bg-primary text-primary-foreground hover:bg-[hsl(var(--primary-hover))] shadow-[0_1px_2px_0_rgb(37_99_235/0.16),0_2px_8px_-2px_rgb(37_99_235/0.22)]",
-        destructive:
-          "bg-destructive text-destructive-foreground hover:brightness-[1.06] shadow-[0_1px_2px_0_rgb(239_68_68/0.12),0_2px_6px_-2px_rgb(239_68_68/0.18)]",
-        outline:
-          "border border-input bg-background text-[hsl(var(--foreground))] hover:bg-[hsl(var(--primary))/0.05] hover:text-[hsl(var(--primary))] hover:border-[hsl(var(--primary))/0.30]",
-        secondary: "bg-[hsl(var(--muted))] text-foreground hover:bg-[hsl(var(--muted))]/70",
-        ghost: "hover:bg-[hsl(var(--primary))/0.06] hover:text-[hsl(var(--primary))]",
+        default: "bg-primary text-primary-foreground shadow-button hover:bg-[hsl(var(--primary-hover))]",
+        destructive: "bg-destructive text-destructive-foreground shadow-button hover:brightness-[1.06]",
+        outline: "border border-input bg-background hover:bg-[hsl(var(--accent))] hover:text-[hsl(var(--accent-foreground))]",
+        secondary: "bg-[hsl(var(--muted))] text-foreground hover:bg-[hsl(var(--accent))]",
+        ghost: "hover:bg-[hsl(var(--accent))] hover:text-[hsl(var(--accent-foreground))]",
         link: "text-primary underline-offset-4 hover:underline",
-        success:
-          "bg-[hsl(var(--success))] text-white hover:brightness-[1.05] shadow-[0_1px_2px_0_rgb(16_185_129/0.16),0_2px_8px_-2px_rgb(16_185_129/0.22)]",
+        success: "bg-[hsl(var(--success))] text-[hsl(var(--success-foreground))] shadow-button hover:brightness-[1.05]",
       },
       size: {
-        default: "h-11 px-5 py-2.5",
-        sm: "h-9 rounded-md px-3.5",
-        lg: "h-12 rounded-md px-8 text-[15px]",
-        xl: "h-14 rounded-button px-8 text-base",
-        icon: "h-11 w-11",
+        default: "h-10 px-4 py-2",
+        sm: "h-8 rounded-md px-3 text-[13px]",
+        lg: "h-11 rounded-button px-6 text-[15px]",
+        xl: "h-12 rounded-button px-7 text-[15px]",
+        icon: "h-10 w-10",
       },
     },
     defaultVariants: {

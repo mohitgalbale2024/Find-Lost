@@ -47,7 +47,7 @@ export function ScoreRing({
         />
       </svg>
       {showLabel && (
-        <span className="absolute text-[13px] font-bold tabular-nums" style={{ color }}>
+        <span className="absolute text-[13px] font-semibold tabular-nums" style={{ color }}>
           {clamped}%
         </span>
       )}

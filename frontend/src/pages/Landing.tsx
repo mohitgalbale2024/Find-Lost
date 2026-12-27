@@ -1,4 +1,4 @@
-import { useEffect, useState } from "react";
+import { useEffect, useState, type ReactNode } from "react";
 import { Link } from "react-router-dom";
 import { motion } from "framer-motion";
 import {
@@ -17,6 +17,7 @@ import {
   FileSearch,
   Handshake,
   CheckCircle2,
+  Link2,
 } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { Badge } from "@/components/ui/badge";
@@ -66,12 +67,18 @@ const STEPS = [
   { icon: Handshake, title: "Review & reclaim", body: "Strong matches surface with a score and reason to verify and claim." },
 ];
 
+const HERO_SIGNALS = [
+  { label: "Text", value: 88 },
+  { label: "Image", value: 91 },
+  { label: "Attributes", value: 95 },
+];
+
 const fadeUp = {
-  hidden: { opacity: 0, y: 18 },
+  hidden: { opacity: 0, y: 16 },
   show: (i: number) => ({
     opacity: 1,
     y: 0,
-    transition: { delay: i * 0.07, duration: 0.5, ease: [0.22, 1, 0.36, 1] as const },
+    transition: { delay: i * 0.06, duration: 0.45, ease: [0.22, 1, 0.36, 1] as const },
   }),
 };
 
@@ -95,23 +102,128 @@ function usePublicStats() {
   return { stats, loading, error };
 }
 
-function StatCard({ icon: Icon, value, label, loading }: { icon: typeof Users; value: number | string; label: string; loading: boolean }) {
+function Eyebrow({ children }: { children: ReactNode }) {
   return (
-    <Card className="hover:translate-y-0">
-      <CardContent className="flex items-center gap-4 p-6 pt-6">
-        <span className="flex h-11 w-11 items-center justify-center rounded-xl bg-[hsl(var(--primary))/0.10] text-[hsl(var(--primary))]">
-          <Icon className="h-5 w-5" />
+    <span className="inline-flex items-center gap-1.5 rounded-full border border-border bg-card px-3 py-1 text-[12px] font-medium text-[hsl(var(--muted-foreground))]">
+      <span className="h-1.5 w-1.5 rounded-full bg-[hsl(var(--primary))]" />
+      {children}
+    </span>
+  );
+}
+
+function StatTile({
+  icon: Icon,
+  value,
+  label,
+  loading,
+}: {
+  icon: typeof Users;
+  value: number | string;
+  label: string;
+  loading: boolean;
+}) {
+  return (
+    <Card>
+      <CardContent className="flex items-center gap-3.5 p-5 pt-5">
+        <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-[10px] bg-[hsl(var(--muted))] text-[hsl(var(--foreground))]">
+          <Icon className="h-[18px] w-[18px]" />
         </span>
-        <div>
+        <div className="min-w-0">
           {loading ? (
-            <Skeleton className="h-7 w-16" />
+            <Skeleton className="h-6 w-14" />
           ) : (
-            <p className="text-[24px] font-bold tabular-nums tracking-tight text-[hsl(var(--foreground))]">{value}</p>
+            <p className="text-[22px] font-semibold leading-tight tabular-nums tracking-tight text-[hsl(var(--foreground))]">
+              {value}
+            </p>
           )}
-          <p className="text-[13px] text-[hsl(var(--muted-foreground))]">{label}</p>
+          <p className="mt-0.5 truncate text-[12.5px] text-[hsl(var(--muted-foreground))]">{label}</p>
         </div>
       </CardContent>
     </Card>
+  );
+}
+
+function HeroMatchCard({ recovered, loading }: { recovered: number; loading: boolean }) {
+  return (
+    <div className="relative">
+      <div className="rounded-card border border-border bg-card p-5 shadow-pop">
+        <div className="flex items-center justify-between border-b border-border pb-3.5">
+          <div className="flex items-center gap-2.5">
+            <span className="flex h-7 w-7 items-center justify-center rounded-[8px] bg-[hsl(var(--primary))/0.10] text-[hsl(var(--primary))]">
+              <Sparkles className="h-4 w-4" />
+            </span>
+            <span className="text-[13px] font-semibold text-[hsl(var(--foreground))]">Top match</span>
+          </div>
+          <span className="rounded-[6px] bg-[hsl(var(--primary))/0.10] px-2 py-0.5 text-[12px] font-bold tabular-nums text-[hsl(var(--primary))]">
+            92%
+          </span>
+        </div>
+
+        <div className="mt-4 space-y-3">
+          <div className="flex items-center gap-3 rounded-[10px] border border-border bg-[hsl(var(--muted))/0.4] p-2.5">
+            <img
+              src="https://coresg-normal.trae.ai/api/ide/v1/text_to_image?prompt=black%20leather%20wallet%20on%20a%20wooden%20desk%20top%20down%20photo&image_size=square"
+              alt="Lost wallet"
+              className="h-12 w-12 shrink-0 rounded-[8px] object-cover"
+            />
+            <div className="min-w-0 flex-1">
+              <p className="truncate text-[13px] font-semibold text-[hsl(var(--foreground))]">Black leather wallet</p>
+              <p className="truncate text-[11.5px] text-[hsl(var(--muted-foreground))]">Lost · Central Library</p>
+            </div>
+            <Badge variant="warning">Lost</Badge>
+          </div>
+
+          <div className="flex items-center gap-2 text-[hsl(var(--muted-foreground))]">
+            <span className="h-px flex-1 bg-border" />
+            <span className="inline-flex items-center gap-1 text-[11px] font-medium">
+              <Link2 className="h-3 w-3" /> Matched
+            </span>
+            <span className="h-px flex-1 bg-border" />
+          </div>
+
+          <div className="flex items-center gap-3 rounded-[10px] border border-border bg-[hsl(var(--muted))/0.4] p-2.5">
+            <img
+              src="https://coresg-normal.trae.ai/api/ide/v1/text_to_image?prompt=dark%20brown%20billfold%20purse%20found%20on%20campus%20ground%20photo&image_size=square"
+              alt="Found wallet"
+              className="h-12 w-12 shrink-0 rounded-[8px] object-cover"
+            />
+            <div className="min-w-0 flex-1">
+              <p className="truncate text-[13px] font-semibold text-[hsl(var(--foreground))]">Dark brown bill-fold purse</p>
+              <p className="truncate text-[11.5px] text-[hsl(var(--muted-foreground))]">Found · Library entrance</p>
+            </div>
+            <Badge variant="success">Found</Badge>
+          </div>
+        </div>
+
+        <div className="mt-4 space-y-2 border-t border-border pt-3.5">
+          {HERO_SIGNALS.map(({ label, value }) => (
+            <div key={label} className="flex items-center gap-3">
+              <span className="w-16 text-[11.5px] text-[hsl(var(--muted-foreground))]">{label}</span>
+              <span className="h-1.5 flex-1 overflow-hidden rounded-full bg-[hsl(var(--muted))]">
+                <span className="block h-full rounded-full bg-[hsl(var(--primary))]" style={{ width: `${value}%` }} />
+              </span>
+              <span className="w-7 text-right text-[11.5px] font-semibold tabular-nums text-[hsl(var(--foreground))]">
+                {value}
+              </span>
+            </div>
+          ))}
+        </div>
+      </div>
+
+      <div className="absolute -bottom-5 -left-4 hidden rounded-card border border-border bg-card px-4 py-3 shadow-pop sm:block">
+        <div className="flex items-center gap-2.5">
+          <span className="flex h-8 w-8 items-center justify-center rounded-[9px] bg-[hsl(var(--success))/0.12] text-[hsl(var(--success))]">
+            <Trophy className="h-4 w-4" />
+          </span>
+          <div>
+            <p className="text-[13px] font-semibold tabular-nums text-[hsl(var(--foreground))]">
+              {loading ? "—" : `${recovered} recovered`}
+            </p>
+            <p className="text-[11px] text-[hsl(var(--muted-foreground))]">items reunited</p>
+          </div>
+        </div>
+      </div>
+    </div>
   );
 }
 
@@ -121,18 +233,11 @@ export default function Landing() {
   return (
     <div className="overflow-hidden">
       {/* Hero */}
-      <section className="relative">
-        <div className="pointer-events-none absolute inset-0 -z-10">
-          <div className="absolute left-1/2 top-[-8rem] h-[32rem] w-[32rem] -translate-x-1/2 rounded-full bg-[hsl(var(--primary))/0.10] blur-3xl" />
-          <div className="absolute right-[8%] top-[6rem] h-72 w-72 rounded-full bg-[hsl(var(--secondary))/0.10] blur-3xl" />
-        </div>
-
-        <div className="container grid items-center gap-12 py-16 lg:grid-cols-[1.05fr_0.95fr] lg:py-24">
+      <section>
+        <div className="container grid items-center gap-14 py-16 lg:grid-cols-[1.05fr_0.95fr] lg:py-24">
           <div>
             <motion.div variants={fadeUp} initial="hidden" animate="show" custom={0}>
-              <Badge variant="ai" className="mb-5 gap-1.5 px-3 py-1.5">
-                <Sparkles className="h-3.5 w-3.5" /> AI-powered item recovery
-              </Badge>
+              <Eyebrow>AI-powered item recovery</Eyebrow>
             </motion.div>
 
             <motion.h1
@@ -140,13 +245,11 @@ export default function Landing() {
               initial="hidden"
               animate="show"
               custom={1}
-              className="text-[40px] font-bold leading-[1.06] tracking-display text-[hsl(var(--foreground))] sm:text-[54px]"
+              className="mt-5 text-[38px] font-semibold leading-[1.08] tracking-display text-[hsl(var(--foreground))] sm:text-[52px]"
             >
               Lost it on campus?
               <br />
-              <span className="bg-gradient-to-r from-[hsl(var(--primary))] to-[hsl(var(--secondary))] bg-clip-text text-transparent">
-                Our AI finds it back.
-              </span>
+              <span className="text-[hsl(var(--primary))]">Our AI finds it back.</span>
             </motion.h1>
 
             <motion.p
@@ -154,7 +257,7 @@ export default function Landing() {
               initial="hidden"
               animate="show"
               custom={2}
-              className="mt-5 max-w-xl text-[16px] leading-relaxed text-[hsl(var(--muted-foreground))]"
+              className="mt-5 max-w-xl text-[15.5px] leading-relaxed text-[hsl(var(--muted-foreground))]"
             >
               Find Lost AI pairs lost and found reports using semantic text search, CLIP visual similarity and
               Gemini-extracted attributes — then ranks every candidate with an explainable confidence score.
@@ -182,86 +285,24 @@ export default function Landing() {
             >
               {["Explainable AI scores", "Vector-powered search", "Verified claim workflow"].map((t) => (
                 <span key={t} className="inline-flex items-center gap-1.5">
-                  <CheckCircle2 className="h-4 w-4 text-[hsl(var(--success))]" /> {t}
+                  <CheckCircle2 className="h-4 w-4 text-[hsl(var(--primary))]" /> {t}
                 </span>
               ))}
             </motion.div>
           </div>
 
-          {/* Hero visual */}
           <motion.div
-            initial={{ opacity: 0, scale: 0.96 }}
-            animate={{ opacity: 1, scale: 1 }}
-            transition={{ duration: 0.6, ease: [0.22, 1, 0.36, 1] }}
-            className="relative"
+            initial={{ opacity: 0, y: 12 }}
+            animate={{ opacity: 1, y: 0 }}
+            transition={{ duration: 0.5, ease: [0.22, 1, 0.36, 1] }}
           >
-            <div className="ai-card-gradient rounded-card p-6">
-              <div className="flex items-center justify-between">
-                <div className="flex items-center gap-2 text-white/90">
-                  <Sparkles className="h-4 w-4" />
-                  <span className="text-[13px] font-semibold">Match found</span>
-                </div>
-                <span className="rounded-full bg-white/15 px-2.5 py-1 text-[12px] font-bold text-white">92%</span>
-              </div>
-
-              <div className="mt-5 rounded-2xl bg-white/10 p-4 backdrop-blur">
-                <div className="flex items-center gap-3">
-                  <div className="h-14 w-14 shrink-0 overflow-hidden rounded-xl bg-white/20">
-                    <img
-                      src="https://coresg-normal.trae.ai/api/ide/v1/text_to_image?prompt=black%20leather%20wallet%20on%20a%20wooden%20desk%20top%20down%20photo&image_size=square"
-                      alt="Lost wallet"
-                      className="h-full w-full object-cover"
-                    />
-                  </div>
-                  <div className="min-w-0">
-                    <p className="text-[13px] font-semibold text-white">Black leather wallet</p>
-                    <p className="text-[11px] text-white/70">Lost · Central Library</p>
-                  </div>
-                </div>
-                <div className="my-3 flex items-center gap-2 text-white/70">
-                  <div className="h-px flex-1 bg-white/25" />
-                  <Sparkles className="h-3.5 w-3.5" />
-                  <div className="h-px flex-1 bg-white/25" />
-                </div>
-                <div className="flex items-center gap-3">
-                  <div className="h-14 w-14 shrink-0 overflow-hidden rounded-xl bg-white/20">
-                    <img
-                      src="https://coresg-normal.trae.ai/api/ide/v1/text_to_image?prompt=dark%20brown%20billfold%20purse%20found%20on%20campus%20ground%20photo&image_size=square"
-                      alt="Found wallet"
-                      className="h-full w-full object-cover"
-                    />
-                  </div>
-                  <div className="min-w-0">
-                    <p className="text-[13px] font-semibold text-white">Dark brown bill-fold purse</p>
-                    <p className="text-[11px] text-white/70">Found · Library entrance</p>
-                  </div>
-                </div>
-              </div>
-
-              <p className="mt-4 text-[12px] leading-relaxed text-white/80">
-                Text 88% · Image 91% · Attributes: brand, colour, shape aligned.
-              </p>
-            </div>
-
-            <div className="absolute -bottom-5 -left-4 hidden rounded-2xl border border-border bg-card px-4 py-3 shadow-pop sm:block">
-              <div className="flex items-center gap-2.5">
-                <span className="flex h-9 w-9 items-center justify-center rounded-xl bg-[hsl(var(--success))/0.12] text-[hsl(var(--success))]">
-                  <Trophy className="h-4 w-4" />
-                </span>
-                <div>
-                  <p className="text-[13px] font-bold text-[hsl(var(--foreground))]">
-                    {loading ? "—" : `${stats?.recovered ?? 0} recovered`}
-                  </p>
-                  <p className="text-[11px] text-[hsl(var(--muted-foreground))]">items reunited</p>
-                </div>
-              </div>
-            </div>
+            <HeroMatchCard recovered={stats?.recovered ?? 0} loading={loading} />
           </motion.div>
         </div>
       </section>
 
       {/* Live stats */}
-      <section className="border-y border-border bg-[hsl(var(--muted))/0.3] py-14">
+      <section className="border-y border-border bg-[hsl(var(--muted))/0.4] py-12">
         <div className="container">
           {error ? (
             <EmptyState
@@ -271,10 +312,10 @@ export default function Landing() {
             />
           ) : (
             <div className="grid grid-cols-2 gap-4 lg:grid-cols-4">
-              <StatCard icon={Users} value={stats?.users ?? 0} label="Members" loading={loading} />
-              <StatCard icon={FileSearch} value={stats?.lostItems ?? 0} label="Lost reports" loading={loading} />
-              <StatCard icon={PackageSearch} value={stats?.foundItems ?? 0} label="Found reports" loading={loading} />
-              <StatCard
+              <StatTile icon={Users} value={stats?.users ?? 0} label="Members" loading={loading} />
+              <StatTile icon={FileSearch} value={stats?.lostItems ?? 0} label="Lost reports" loading={loading} />
+              <StatTile icon={PackageSearch} value={stats?.foundItems ?? 0} label="Found reports" loading={loading} />
+              <StatTile
                 icon={Trophy}
                 value={loading ? "—" : `${stats?.recoveryRate ?? 0}%`}
                 label="Recovery rate"
@@ -289,10 +330,8 @@ export default function Landing() {
       <section className="py-20">
         <div className="container">
           <div className="mx-auto max-w-2xl text-center">
-            <Badge variant="outline" className="mb-4">
-              Under the hood
-            </Badge>
-            <h2 className="text-[32px] font-bold tracking-display text-[hsl(var(--foreground))] sm:text-[38px]">
+            <Badge variant="outline">Under the hood</Badge>
+            <h2 className="mt-4 text-[30px] font-semibold tracking-display text-[hsl(var(--foreground))] sm:text-[34px]">
               Real AI, not guesswork
             </h2>
             <p className="mt-3 text-[15px] text-[hsl(var(--muted-foreground))]">
@@ -301,7 +340,7 @@ export default function Landing() {
             </p>
           </div>
 
-          <div className="mt-12 grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
+          <div className="mt-12 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
             {FEATURES.map(({ icon: Icon, title, body }, i) => (
               <motion.div
                 key={title}
@@ -311,12 +350,12 @@ export default function Landing() {
                 viewport={{ once: true, margin: "-60px" }}
                 custom={i}
               >
-                <Card className="h-full hover:translate-y-0">
+                <Card className="h-full transition-colors hover:border-[hsl(var(--foreground))/0.14]">
                   <CardContent className="p-6 pt-6">
-                    <span className="mb-4 flex h-11 w-11 items-center justify-center rounded-xl bg-[hsl(var(--secondary))/0.10] text-[hsl(var(--secondary))]">
-                      <Icon className="h-5 w-5" />
+                    <span className="mb-4 flex h-10 w-10 items-center justify-center rounded-[10px] bg-[hsl(var(--primary))/0.10] text-[hsl(var(--primary))]">
+                      <Icon className="h-[18px] w-[18px]" />
                     </span>
-                    <h3 className="text-[15px] font-semibold text-[hsl(var(--foreground))]">{title}</h3>
+                    <h3 className="text-[14.5px] font-semibold text-[hsl(var(--foreground))]">{title}</h3>
                     <p className="mt-1.5 text-[13px] leading-relaxed text-[hsl(var(--muted-foreground))]">{body}</p>
                   </CardContent>
                 </Card>
@@ -327,18 +366,16 @@ export default function Landing() {
       </section>
 
       {/* How it works */}
-      <section className="border-y border-border bg-[hsl(var(--muted))/0.3] py-20">
+      <section className="border-y border-border bg-[hsl(var(--muted))/0.4] py-20">
         <div className="container">
           <div className="mx-auto max-w-2xl text-center">
-            <Badge variant="outline" className="mb-4">
-              How it works
-            </Badge>
-            <h2 className="text-[32px] font-bold tracking-display text-[hsl(var(--foreground))] sm:text-[38px]">
+            <Badge variant="outline">How it works</Badge>
+            <h2 className="mt-4 text-[30px] font-semibold tracking-display text-[hsl(var(--foreground))] sm:text-[34px]">
               From report to reunion
             </h2>
           </div>
 
-          <div className="mt-12 grid gap-5 sm:grid-cols-2 lg:grid-cols-4">
+          <div className="mt-12 grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
             {STEPS.map(({ icon: Icon, title, body }, i) => (
               <motion.div
                 key={title}
@@ -347,17 +384,18 @@ export default function Landing() {
                 whileInView="show"
                 viewport={{ once: true, margin: "-60px" }}
                 custom={i}
-                className="relative"
               >
-                <Card className="h-full hover:translate-y-0">
+                <Card className="h-full">
                   <CardContent className="p-6 pt-6">
                     <div className="mb-4 flex items-center justify-between">
-                      <span className="flex h-11 w-11 items-center justify-center rounded-xl bg-[hsl(var(--primary))/0.10] text-[hsl(var(--primary))]">
-                        <Icon className="h-5 w-5" />
+                      <span className="flex h-10 w-10 items-center justify-center rounded-[10px] bg-[hsl(var(--primary))/0.10] text-[hsl(var(--primary))]">
+                        <Icon className="h-[18px] w-[18px]" />
                       </span>
-                      <span className="text-[28px] font-bold leading-none text-[hsl(var(--border))]">0{i + 1}</span>
+                      <span className="text-[22px] font-semibold leading-none tabular-nums text-[hsl(var(--border))]">
+                        0{i + 1}
+                      </span>
                     </div>
-                    <h3 className="text-[15px] font-semibold text-[hsl(var(--foreground))]">{title}</h3>
+                    <h3 className="text-[14.5px] font-semibold text-[hsl(var(--foreground))]">{title}</h3>
                     <p className="mt-1.5 text-[13px] leading-relaxed text-[hsl(var(--muted-foreground))]">{body}</p>
                   </CardContent>
                 </Card>
@@ -372,22 +410,22 @@ export default function Landing() {
         <section className="py-20">
           <div className="container">
             <div className="mx-auto max-w-2xl text-center">
-              <Badge variant="outline" className="mb-4">
+              <Badge variant="outline">
                 <ImageIcon className="h-3.5 w-3.5" /> Catalogue
               </Badge>
-              <h2 className="text-[32px] font-bold tracking-display text-[hsl(var(--foreground))] sm:text-[38px]">
+              <h2 className="mt-4 text-[30px] font-semibold tracking-display text-[hsl(var(--foreground))] sm:text-[34px]">
                 What people are reporting
               </h2>
             </div>
-            <div className="mt-10 flex flex-wrap justify-center gap-3">
+            <div className="mt-10 flex flex-wrap justify-center gap-2.5">
               {stats.categoryDistribution.map((c) => (
                 <Link
                   key={c.category}
                   to={`/found?category=${encodeURIComponent(c.category)}`}
-                  className="rounded-full border border-border bg-card px-4 py-2.5 text-[13px] font-medium text-[hsl(var(--foreground))] shadow-soft transition-all hover:-translate-y-0.5 hover:border-[hsl(var(--primary))/0.4] hover:text-[hsl(var(--primary))]"
+                  className="rounded-full border border-border bg-card px-4 py-2 text-[13px] font-medium text-[hsl(var(--foreground))] shadow-soft transition-colors hover:border-[hsl(var(--foreground))/0.2]"
                 >
                   {c.category}
-                  <span className="ml-2 text-[hsl(var(--muted-foreground))]">{c.count}</span>
+                  <span className="ml-2 tabular-nums text-[hsl(var(--muted-foreground))]">{c.count}</span>
                 </Link>
               ))}
             </div>
@@ -398,11 +436,8 @@ export default function Landing() {
       {/* CTA */}
       <section className="py-20">
         <div className="container">
-          <div className="relative overflow-hidden rounded-card border border-border bg-card px-8 py-14 text-center shadow-card">
-            <div className="pointer-events-none absolute inset-0 -z-10">
-              <div className="absolute left-1/2 top-0 h-64 w-[36rem] -translate-x-1/2 rounded-full bg-[hsl(var(--primary))/0.10] blur-3xl" />
-            </div>
-            <h2 className="text-[30px] font-bold tracking-display text-[hsl(var(--foreground))] sm:text-[36px]">
+          <div className="rounded-card border border-border bg-card px-8 py-14 text-center shadow-card">
+            <h2 className="text-[28px] font-semibold tracking-display text-[hsl(var(--foreground))] sm:text-[32px]">
               Reunite your next lost item
             </h2>
             <p className="mx-auto mt-3 max-w-xl text-[15px] text-[hsl(var(--muted-foreground))]">

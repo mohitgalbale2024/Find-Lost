@@ -8,6 +8,18 @@ import { Spinner } from "@/components/ui/spinner";
 import { useAuth } from "@/context/AuthContext";
 import { ApiError } from "@/lib/api";
 
+/** Surfaces backend field-level messages instead of the generic "Validation failed". */
+function errorMessage(err: unknown): string {
+  if (err instanceof ApiError) {
+    const details = Array.isArray(err.details) ? err.details : [];
+    const parts = details
+      .map((d) => (typeof d === "object" && d && "message" in d ? String((d as { message: unknown }).message) : ""))
+      .filter(Boolean);
+    return parts.length ? parts.join(" ") : err.message;
+  }
+  return "Unable to create your account. Please try again.";
+}
+
 export default function Register() {
   const { register } = useAuth();
   const navigate = useNavigate();
@@ -26,6 +38,10 @@ export default function Register() {
       setError("Password must be at least 8 characters long.");
       return;
     }
+    if (!/[A-Za-z]/.test(password) || !/[0-9]/.test(password)) {
+      setError("Password must contain at least one letter and one number.");
+      return;
+    }
     if (password !== confirm) {
       setError("Passwords do not match.");
       return;
@@ -35,7 +51,7 @@ export default function Register() {
       await register(name.trim(), email.trim().toLowerCase(), password);
       navigate("/dashboard", { replace: true });
     } catch (err) {
-      setError(err instanceof ApiError ? err.message : "Unable to create your account. Please try again.");
+      setError(errorMessage(err));
     } finally {
       setLoading(false);
     }
@@ -43,20 +59,20 @@ export default function Register() {
 
   return (
     <div className="container flex flex-1 items-center justify-center py-16">
-      <div className="w-full max-w-[440px]">
+      <div className="w-full max-w-[420px]">
         <div className="mb-8 text-center">
-          <div className="mx-auto mb-4 flex h-12 w-12 items-center justify-center rounded-2xl bg-[hsl(var(--primary))] text-white shadow-button">
-            <PackageSearch className="h-6 w-6" />
+          <div className="mx-auto mb-4 flex h-11 w-11 items-center justify-center rounded-[12px] bg-[hsl(var(--primary))] text-[hsl(var(--primary-foreground))]">
+            <PackageSearch className="h-5 w-5" />
           </div>
-          <h1 className="text-[26px] font-bold tracking-display text-[hsl(var(--foreground))]">Create your account</h1>
-          <p className="mt-1.5 text-[14px] text-[hsl(var(--muted-foreground))]">
+          <h1 className="text-[24px] font-semibold tracking-display text-[hsl(var(--foreground))]">Create your account</h1>
+          <p className="mt-1.5 text-[13.5px] text-[hsl(var(--muted-foreground))]">
             Report lost items and get AI-matched to found ones.
           </p>
         </div>
 
-        <form onSubmit={onSubmit} className="rounded-card border border-border bg-card p-7 shadow-card">
+        <form onSubmit={onSubmit} className="rounded-card border border-border bg-card p-6 shadow-card">
           {error && (
-            <div className="mb-5 flex items-start gap-2.5 rounded-xl border border-[hsl(var(--destructive))/0.25] bg-[hsl(var(--destructive))/0.07] px-3.5 py-3 text-[13px] text-[hsl(var(--destructive))]">
+            <div className="mb-5 flex items-start gap-2.5 rounded-[10px] border border-[hsl(var(--destructive))/0.25] bg-[hsl(var(--destructive))/0.07] px-3 py-2.5 text-[13px] text-[hsl(var(--destructive))]">
               <TriangleAlert className="mt-0.5 h-4 w-4 shrink-0" />
               <span>{error}</span>
             </div>
@@ -66,11 +82,11 @@ export default function Register() {
             <div className="space-y-2">
               <Label htmlFor="name">Full name</Label>
               <div className="relative">
-                <UserIcon className="pointer-events-none absolute left-3.5 top-1/2 h-4 w-4 -translate-y-1/2 text-[hsl(var(--muted-foreground))]" />
+                <UserIcon className="pointer-events-none absolute left-3 top-1/2 h-4 w-4 -translate-y-1/2 text-[hsl(var(--muted-foreground))]" />
                 <Input
                   id="name"
                   placeholder="Aarav Sharma"
-                  className="pl-10"
+                  className="pl-9"
                   value={name}
                   onChange={(e) => setName(e.target.value)}
                   required
@@ -81,13 +97,13 @@ export default function Register() {
             <div className="space-y-2">
               <Label htmlFor="email">Email</Label>
               <div className="relative">
-                <Mail className="pointer-events-none absolute left-3.5 top-1/2 h-4 w-4 -translate-y-1/2 text-[hsl(var(--muted-foreground))]" />
+                <Mail className="pointer-events-none absolute left-3 top-1/2 h-4 w-4 -translate-y-1/2 text-[hsl(var(--muted-foreground))]" />
                 <Input
                   id="email"
                   type="email"
                   autoComplete="email"
                   placeholder="you@campus.edu"
-                  className="pl-10"
+                  className="pl-9"
                   value={email}
                   onChange={(e) => setEmail(e.target.value)}
                   required
@@ -99,13 +115,13 @@ export default function Register() {
               <div className="space-y-2">
                 <Label htmlFor="password">Password</Label>
                 <div className="relative">
-                  <Lock className="pointer-events-none absolute left-3.5 top-1/2 h-4 w-4 -translate-y-1/2 text-[hsl(var(--muted-foreground))]" />
+                  <Lock className="pointer-events-none absolute left-3 top-1/2 h-4 w-4 -translate-y-1/2 text-[hsl(var(--muted-foreground))]" />
                   <Input
                     id="password"
                     type="password"
                     autoComplete="new-password"
-                    placeholder="Min. 8 characters"
-                    className="pl-10"
+                    placeholder="Min. 8 chars, incl. a number"
+                    className="pl-9"
                     value={password}
                     onChange={(e) => setPassword(e.target.value)}
                     required
@@ -115,13 +131,13 @@ export default function Register() {
               <div className="space-y-2">
                 <Label htmlFor="confirm">Confirm</Label>
                 <div className="relative">
-                  <Lock className="pointer-events-none absolute left-3.5 top-1/2 h-4 w-4 -translate-y-1/2 text-[hsl(var(--muted-foreground))]" />
+                  <Lock className="pointer-events-none absolute left-3 top-1/2 h-4 w-4 -translate-y-1/2 text-[hsl(var(--muted-foreground))]" />
                   <Input
                     id="confirm"
                     type="password"
                     autoComplete="new-password"
                     placeholder="Repeat password"
-                    className="pl-10"
+                    className="pl-9"
                     value={confirm}
                     onChange={(e) => setConfirm(e.target.value)}
                     required
@@ -137,7 +153,7 @@ export default function Register() {
           </Button>
         </form>
 
-        <p className="mt-6 text-center text-[14px] text-[hsl(var(--muted-foreground))]">
+        <p className="mt-6 text-center text-[13.5px] text-[hsl(var(--muted-foreground))]">
           Already have an account?{" "}
           <Link to="/login" className="font-semibold text-[hsl(var(--primary))] hover:underline">
             Sign in

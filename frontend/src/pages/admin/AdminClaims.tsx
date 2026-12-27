@@ -94,7 +94,7 @@ export default function AdminClaims() {
   return (
     <div className="space-y-6">
       <div>
-        <h1 className="text-[26px] font-bold tracking-display text-[hsl(var(--foreground))]">Claim review</h1>
+        <h1 className="text-[24px] font-semibold tracking-display text-[hsl(var(--foreground))]">Claim review</h1>
         <p className="mt-1 text-[14px] text-[hsl(var(--muted-foreground))]">
           Approve or reject ownership claims. Approving marks the item as recovered.
         </p>

@@ -18,7 +18,6 @@ database aggregate — there is no mock or random data anywhere.
 - [Environment variables](#environment-variables)
 - [Testing](#testing)
 - [Security notes](#security-notes)
-- [Legacy app](#legacy-app)
 
 ## Architecture
 
@@ -53,7 +52,7 @@ See [docs/ARCHITECTURE.md](docs/ARCHITECTURE.md) for the request/data flows.
 | ------------ | ---------- |
 | Frontend     | React 18, TypeScript, Vite, Tailwind CSS, React Router v6, Axios, Framer Motion, Lucide, Recharts, Radix UI, Context API |
 | Backend      | Node.js, Express 4, MongoDB Atlas + Mongoose, JWT, bcryptjs, express-validator, Multer, Cloudinary, express-rate-limit, Helmet, CORS |
-| AI service   | Python, FastAPI, Uvicorn, PyTorch, Sentence-Transformers (`all-MiniLM-L6-v2`), CLIP (`clip-vit-base-patch32`), NumPy, scikit-learn, Google Gemini (`gemini-2.0-flash`) |
+| AI service   | Python, FastAPI, Uvicorn, PyTorch, Sentence-Transformers (`all-MiniLM-L6-v2`), CLIP (`clip-vit-base-patch32`), NumPy, Google Gemini (`gemini-2.5-flash`) |
 | Infra        | Docker, Docker Compose, env-based configuration |
 
 ## Repository layout
@@ -64,7 +63,6 @@ frontend/     React + TypeScript SPA (Vite)
 ai-service/   FastAPI AI/ML microservice (embeddings, extraction, matching)
 docs/         Architecture and API reference
 docker-compose.yml
-app/ lib/ …   Legacy Next.js prototype (see “Legacy app”)
 ```
 
 ## Prerequisites
@@ -235,10 +233,3 @@ gracefully, and that degradation is itself under test.
 ## API reference
 
 See [docs/API.md](docs/API.md).
-
-## Legacy app
-
-The repository root still contains the original **Next.js + Supabase**
-prototype (`app/`, `lib/`, `components/`, `supabase/`). It is kept for
-reference only and is not part of the new stack. The production application
-lives entirely in `frontend/`, `backend/` and `ai-service/`.

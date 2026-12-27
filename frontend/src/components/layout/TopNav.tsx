@@ -44,10 +44,10 @@ export function TopNav({ onMenuClick }: { onMenuClick?: () => void }) {
   };
 
   return (
-    <header className="sticky top-0 z-30 flex h-16 items-center justify-between border-b border-border bg-[hsl(var(--background))/0.85] px-4 backdrop-blur-lg sm:px-6">
+    <header className="sticky top-0 z-30 flex h-16 items-center justify-between border-b border-border bg-[hsl(var(--background))/0.82] px-4 backdrop-blur-md sm:px-6">
       <button
         onClick={onMenuClick}
-        className="rounded-lg p-2 text-[hsl(var(--muted-foreground))] hover:bg-[hsl(var(--muted))] lg:hidden"
+        className="rounded-md p-2 text-[hsl(var(--muted-foreground))] transition-colors hover:bg-[hsl(var(--muted))] hover:text-[hsl(var(--foreground))] lg:hidden"
         aria-label="Open menu"
       >
         <Menu className="h-5 w-5" />
@@ -55,23 +55,23 @@ export function TopNav({ onMenuClick }: { onMenuClick?: () => void }) {
 
       <div className="hidden lg:block" />
 
-      <div className="flex items-center gap-1.5">
+      <div className="flex items-center gap-1">
         <button
           onClick={toggleTheme}
-          className="rounded-lg p-2 text-[hsl(var(--muted-foreground))] transition-colors hover:bg-[hsl(var(--muted))] hover:text-[hsl(var(--foreground))]"
+          className="rounded-md p-2 text-[hsl(var(--muted-foreground))] transition-colors hover:bg-[hsl(var(--muted))] hover:text-[hsl(var(--foreground))]"
           aria-label="Toggle theme"
         >
-          {dark ? <Sun className="h-5 w-5" /> : <Moon className="h-5 w-5" />}
+          {dark ? <Sun className="h-[18px] w-[18px]" /> : <Moon className="h-[18px] w-[18px]" />}
         </button>
 
         <Link
           to="/notifications"
-          className="relative rounded-lg p-2 text-[hsl(var(--muted-foreground))] transition-colors hover:bg-[hsl(var(--muted))] hover:text-[hsl(var(--foreground))]"
+          className="relative rounded-md p-2 text-[hsl(var(--muted-foreground))] transition-colors hover:bg-[hsl(var(--muted))] hover:text-[hsl(var(--foreground))]"
           aria-label="Notifications"
         >
-          <Bell className="h-5 w-5" />
+          <Bell className="h-[18px] w-[18px]" />
           {unread > 0 && (
-            <span className="absolute right-1 top-1 flex h-4 min-w-4 items-center justify-center rounded-full bg-[hsl(var(--destructive))] px-1 text-[10px] font-bold text-white">
+            <span className="absolute right-1 top-1 flex h-4 min-w-4 items-center justify-center rounded-full bg-[hsl(var(--destructive))] px-1 text-[10px] font-semibold text-white">
               {unread > 9 ? "9+" : unread}
             </span>
           )}
@@ -85,7 +85,7 @@ export function TopNav({ onMenuClick }: { onMenuClick?: () => void }) {
                 <AvatarFallback>{initials(user?.name)}</AvatarFallback>
               </Avatar>
               <span className="hidden text-left sm:block">
-                <span className="block text-[13px] font-semibold leading-tight text-[hsl(var(--foreground))]">
+                <span className="block text-[13px] font-medium leading-tight text-[hsl(var(--foreground))]">
                   {user?.name}
                 </span>
                 <span className="block text-[11px] capitalize leading-tight text-[hsl(var(--muted-foreground))]">

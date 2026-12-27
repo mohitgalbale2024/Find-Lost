@@ -80,7 +80,7 @@ export default function MyReports() {
     <div className="space-y-6">
       <div className="flex flex-col gap-4 sm:flex-row sm:items-center sm:justify-between">
         <div>
-          <h1 className="text-[26px] font-bold tracking-display text-[hsl(var(--foreground))]">My reports</h1>
+          <h1 className="text-[24px] font-semibold tracking-display text-[hsl(var(--foreground))]">My reports</h1>
           <p className="mt-1 text-[14px] text-[hsl(var(--muted-foreground))]">
             Manage everything you've reported and open its AI matches.
           </p>
@@ -92,15 +92,15 @@ export default function MyReports() {
         </Button>
       </div>
 
-      <div className="inline-flex rounded-xl border border-border bg-card p-1">
+      <div className="inline-flex rounded-[10px] border border-border bg-card p-1">
         {TABS.map(({ value, label }) => (
           <button
             key={value}
             onClick={() => changeTab(value)}
             className={cn(
-              "rounded-lg px-4 py-1.5 text-[13px] font-medium transition-colors",
+              "rounded-[7px] px-4 py-1.5 text-[13px] font-medium transition-colors",
               tab === value
-                ? "bg-[hsl(var(--primary))] text-white"
+                ? "bg-[hsl(var(--primary))] text-[hsl(var(--primary-foreground))]"
                 : "text-[hsl(var(--muted-foreground))] hover:text-[hsl(var(--foreground))]"
             )}
           >
@@ -132,9 +132,9 @@ export default function MyReports() {
         <>
           <div className="space-y-3">
             {items.map((item) => (
-              <Card key={item._id} className="hover:translate-y-0">
+              <Card key={item._id}>
                 <CardContent className="flex items-center gap-4 p-4 pt-4">
-                  <div className="h-16 w-16 shrink-0 overflow-hidden rounded-xl bg-[hsl(var(--muted))]">
+                  <div className="h-16 w-16 shrink-0 overflow-hidden rounded-[10px] bg-[hsl(var(--muted))]">
                     {item.images?.[0]?.url ? (
                       <img src={item.images[0].url} alt={item.title} className="h-full w-full object-cover" />
                     ) : (

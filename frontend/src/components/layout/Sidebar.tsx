@@ -69,18 +69,18 @@ export function Sidebar({ onClose }: { onClose?: () => void }) {
     <aside className="flex h-full flex-col border-r border-[hsl(var(--sidebar-border))] bg-[hsl(var(--sidebar))]">
       <div className="flex h-16 items-center justify-between border-b border-[hsl(var(--sidebar-border))] px-5">
         <div className="flex items-center gap-2.5">
-          <div className="flex h-9 w-9 items-center justify-center rounded-xl bg-[hsl(var(--primary))] text-white shadow-button">
-            <PackageSearch className="h-5 w-5" />
+          <div className="flex h-8 w-8 items-center justify-center rounded-[9px] bg-[hsl(var(--primary))] text-[hsl(var(--primary-foreground))]">
+            <PackageSearch className="h-[18px] w-[18px]" />
           </div>
           <div>
-            <p className="text-[15px] font-bold tracking-tight text-[hsl(var(--foreground))]">Find Lost AI</p>
-            <p className="text-[10px] font-medium uppercase tracking-wider text-[hsl(var(--muted-foreground))]">
+            <p className="font-display text-[15px] font-semibold tracking-tight text-[hsl(var(--foreground))]">Find Lost AI</p>
+            <p className="text-[10px] font-medium uppercase tracking-[0.14em] text-[hsl(var(--muted-foreground))]">
               SmartCampus
             </p>
           </div>
         </div>
         {onClose && (
-          <button onClick={onClose} className="rounded-lg p-1.5 text-[hsl(var(--muted-foreground))] lg:hidden">
+          <button onClick={onClose} className="rounded-md p-1.5 text-[hsl(var(--muted-foreground))] transition-colors hover:bg-[hsl(var(--muted))] lg:hidden">
             <X className="h-5 w-5" />
           </button>
         )}

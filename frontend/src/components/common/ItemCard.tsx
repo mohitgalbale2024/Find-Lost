@@ -12,7 +12,7 @@ export function ItemCard({ item }: { item: Item }) {
   return (
     <Link
       to={`/items/${item._id}`}
-      className="group flex flex-col overflow-hidden rounded-card border border-border bg-card shadow-card transition-all duration-300 ease-soft-saas hover:-translate-y-1 hover:shadow-card-hover"
+      className="group flex flex-col overflow-hidden rounded-card border border-border bg-card shadow-card transition-colors duration-200 hover:border-[hsl(var(--foreground)/0.16)]"
     >
       <div className="relative aspect-[4/3] w-full overflow-hidden bg-[hsl(var(--muted))]">
         {thumb ? (
@@ -20,7 +20,7 @@ export function ItemCard({ item }: { item: Item }) {
             src={thumb}
             alt={item.title}
             loading="lazy"
-            className="h-full w-full object-cover transition-transform duration-500 group-hover:scale-[1.04]"
+            className="h-full w-full object-cover transition-transform duration-500 ease-out group-hover:scale-[1.03]"
           />
         ) : (
           <div className="flex h-full w-full items-center justify-center text-[hsl(var(--muted-foreground))]">

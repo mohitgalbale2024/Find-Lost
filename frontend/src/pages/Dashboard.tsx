@@ -53,11 +53,11 @@ function StatCard({
     <Link to={to}>
       <Card>
         <CardContent className="flex items-center gap-4 p-5 pt-5">
-          <span className={`flex h-11 w-11 items-center justify-center rounded-xl ${toneClass}`}>
+          <span className={`flex h-10 w-10 items-center justify-center rounded-[10px] ${toneClass}`}>
             <Icon className="h-5 w-5" />
           </span>
           <div>
-            <p className="text-[22px] font-bold tabular-nums leading-tight text-[hsl(var(--foreground))]">{value}</p>
+            <p className="text-[22px] font-semibold tabular-nums leading-tight text-[hsl(var(--foreground))]">{value}</p>
             <p className="text-[12.5px] text-[hsl(var(--muted-foreground))]">{label}</p>
           </div>
         </CardContent>
@@ -112,7 +112,7 @@ export default function Dashboard() {
       {/* Header */}
       <div className="flex flex-col gap-4 sm:flex-row sm:items-center sm:justify-between">
         <div>
-          <h1 className="text-[26px] font-bold tracking-display text-[hsl(var(--foreground))]">
+          <h1 className="text-[24px] font-semibold tracking-display text-[hsl(var(--foreground))]">
             Welcome back, {firstName}
           </h1>
           <p className="mt-1 text-[14px] text-[hsl(var(--muted-foreground))]">

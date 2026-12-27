@@ -58,7 +58,7 @@ export default function AdminItems() {
   return (
     <div className="space-y-6">
       <div>
-        <h1 className="text-[26px] font-bold tracking-display text-[hsl(var(--foreground))]">All reports</h1>
+        <h1 className="text-[24px] font-semibold tracking-display text-[hsl(var(--foreground))]">All reports</h1>
         <p className="mt-1 text-[14px] text-[hsl(var(--muted-foreground))]">
           Every lost and found report on the platform.
         </p>
